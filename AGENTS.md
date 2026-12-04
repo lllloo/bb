@@ -1,0 +1,66 @@
+# AI 規範
+
+本 repo 只用 AGENTS.md，不要建立 CLAUDE.md。README 寫給安裝的人看，AI 的規則以本檔為準。
+
+## 專案概述
+
+個人工作流，包成一包 Claude Code plugin，內容是 [Agent Skills](https://agentskills.io)。GitHub `lllloo/bb`，**公開 repo**。
+
+- `skills/<name>/SKILL.md`：一 skill 一目錄，目錄名即 skill 名。
+- `.claude-plugin/plugin.json`：plugin manifest。不寫 `version`，以 commit 為版本。
+- `.claude-plugin/marketplace.json`：marketplace manifest，`source` 指向 repo 根目錄。
+- `package.json`：只作中繼資料，沒有 script、沒有相依套件，不要新增。
+
+其他工作流（全域指示、設定、其餘 skill）會逐步收進來。搬入前逐檔過一次下一節的檢查，不整包複製。
+
+## 不得有私密資料
+
+repo 公開，任何進版控的內容都等同發佈，包含提交訊息與作者資訊。以下一律不得出現：
+
+- 客戶、公司、專案的名稱或代號，以及含這些代號的資料夾名、分支名。
+- 私有 repo 的名稱與內容。
+- 個人信箱、真實姓名等身分資訊。
+- 本機絕對路徑、主機名、內部網域。
+- 憑證、token、金鑰，以及 Notion 的頁面／資料庫 ID 與連結。
+
+寫法：
+
+- 範例一律用中性名稱，例如 `my_app`、`claude-code @ my_app`。
+- skill 內容寫成通則，不寫「某專案踩過」這類專案專屬敘述；需要專案資訊時寫成執行時向使用者或設定檔取得。
+- 從本機設定檔搬內容時，先剔除自動產生或描述本機環境的區塊，再放進來。
+- 提交身分用 GitHub noreply 信箱。這是 repo 層級的 git 設定，不會跟著 clone 走，新裝置 clone 後先設定：
+
+  ```
+  git config --local user.name "lllloo"
+  git config --local user.email "23072612+lllloo@users.noreply.github.com"
+  ```
+
+- 已推上去的私密資料無法靠新提交清除。發現時停下回報，由使用者決定是否改寫歷史或重建 repo，不自行 force push。
+
+## 新增、修改、移除 skill
+
+- `SKILL.md` 的 frontmatter 必填 `name`（與目錄名相同）與 `description`（寫清楚何時該啟動、何時不該）。
+- 新增或移除 skill 時，同一個提交一併更新：
+  - `README.md` 的 skill 表格，與「裝完的指令帶前綴」那一行。
+  - `.claude-plugin/plugin.json` 與 `.claude-plugin/marketplace.json` 的 `description`（兩份文字相同）。
+- 改完後搜尋整個 repo，確認沒有殘留已移除 skill 的名稱。
+
+## 驗證
+
+沒有測試。改動後跑：
+
+```
+claude plugin validate .
+git status --short
+```
+
+`validate` 目前會有一則缺 icon 的警告，只影響上架到 plugin 目錄，可忽略；其餘警告或錯誤要處理。
+
+## 提交與推送
+
+- 語言：文件、註解、提交訊息用繁體中文，技術名詞與識別字保留原文。
+- 提交訊息：只改單一 skill 時以 skill 名開頭，例如 `nt：重算專案狀態時同步維護 Open tasks`；跨 skill 或改 repo 結構時直接寫說明。
+- commit 與 push 都要使用者明確要求才做。直接在 `main` 上提交，不開分支或 PR。
+- push 後安裝端才看得到更新：
+  - plugin：`claude plugin marketplace update bb`，再 `claude plugin update bb@bb`。
+  - `npx skills`：`npx skills update -g`。
