@@ -1,0 +1,37 @@
+# bb
+
+個人工作流，包成一包 plugin。內容是 [Agent Skills](https://agentskills.io)，一 skill 一目錄：`skills/<name>/SKILL.md`。
+
+| skill | 說明 |
+|---|---|
+| `bmad-goal` | 依序跑完 BMAD 的 create-story → dev-story → code-review |
+| `nt` | Notion 任務看板（Projects / Tasks）：認領、開立任務，回報進度與卡住 |
+
+## 安裝
+
+### Claude Code（plugin，整包）
+
+```
+/plugin install bb --marketplace lllloo/bb
+```
+
+裝完的指令帶前綴：`/bb:nt`、`/bb:bmad-goal`。
+
+更新：
+
+```
+claude plugin marketplace update bb
+claude plugin update bb@bb
+```
+
+`plugin.json` 不寫 `version`，以 commit 為版本，push 後更新即生效。
+
+### 其他工具（`npx skills`，逐支）
+
+```
+npx skills add lllloo/bb -g --skill <name>
+```
+
+實體落在 `~/.agents/skills/<name>/`，各工具的探索點 symlink 由 `npx skills` 自建。更新走 `npx skills update -g`。
+
+同一台機器的 Claude Code 兩種方式擇一，都裝會同時出現 `/nt` 與 `/bb:nt`。
