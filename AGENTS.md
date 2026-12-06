@@ -11,7 +11,7 @@
 - `.claude-plugin/marketplace.json`：marketplace manifest，`source` 指向 repo 根目錄。
 - `package.json`：只作中繼資料，沒有 script、沒有相依套件，不要新增。
 
-其他工作流（全域指示、設定、其餘 skill）會逐步收進來。搬入前逐檔過一次下一節的檢查，不整包複製。
+本 repo 就是一個 plugin，核心是放個人工作流：plugin 能裝的（skill、指令、subagent、hooks、MCP server）都可以收，全域指示與設定檔不收。搬入前逐檔過一次下一節的檢查，不整包複製。
 
 ## 不得有私密資料
 
