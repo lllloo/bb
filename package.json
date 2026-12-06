@@ -1,9 +1,5 @@
 {
   "name": "bb",
-  "version": "1.0.0",
   "description": "個人工作流 plugin，內容為 Agent Skills",
-  "engines": {
-    "node": ">=18"
-  },
   "private": true
 }
