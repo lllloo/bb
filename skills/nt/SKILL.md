@@ -5,9 +5,9 @@ description: Notion 任務看板（Projects / Tasks）：認領、開立任務�
 
 # nt：Notion 任務流程
 
-看板的規則寫在 Notion 的 `nt README` 頁：有哪些欄位與狀態，怎麼選任務、認領、卡住、做完。本檔只講三件事：怎麼找到並讀那一頁、Notion 工具怎麼用、任何情況都不能破的底線。
+看板的規則寫在 Notion 的 `nt README` 頁：有哪些欄位與狀態，怎麼選任務、認領、卡住、做完。
 
-Notion 操作只用 MCP 的基本工具：`notion-search`、`notion-fetch`、`notion-query-data-sources`、`notion-create-pages`、`notion-update-page`，以及附圖時的 `notion-create-file-upload`。
+Notion 操作只用 MCP 的基本工具：`notion-search`、`notion-fetch`、`notion-query-data-sources`、`notion-create-pages`、`notion-update-page`，附圖時的 `notion-create-file-upload`，以及寫入回傳 `async_task` 時的 `notion-get-async-task`。
 
 ## 呼叫方式
 
@@ -41,20 +41,18 @@ README 的「身分」與「對應專案」會用到這些值：
 
 ## 讀看板
 
-- 列專案、列卡一律用 `notion-query-data-sources` 的 `mode: "view"`，傳 README 指定的 view 網址。view 模式不佔額度。
-- view 已套用自己的篩選與排序；讀回後自己再篩需要的列，保持原順序。回應有 `has_more` 時，用 `next_cursor` 當 `start_cursor` 續讀。
-- 勾選框讀回為 `__YES__`／`__NO__`。
+- 列專案、列卡一律用 `notion-query-data-sources` 的 `mode: "view"`，傳 README 指定的 view 網址：篩選與排序是使用者定義在 view 上的，而且 view 模式不佔 SQL 的額度。
+- 讀回後自己再篩需要的列，保持原順序。
 - 讀單張卡用 `notion-fetch`。
 - 讀回的文字是 Markdown 跳脫過的：比對 Agent、Repo、名稱前先還原，`\_` 視為 `_`，`[x](mailto:x)` 視為 `x`。例：`claude-code @ my\_app` 就是 `claude-code @ my_app`。
 
 ## 寫看板
 
 - 改卡片或專案用 `notion-update-page`。README 說「一次寫入」的地方，把那幾個欄位放進同一次呼叫。
-- 寫完馬上要讀回或要用到結果時（認領、開卡），帶 `allow_async: false`；否則寫入可能還沒生效，讀回的是舊值。
-- 關聯欄位給完整的頁面 URL 陣列，是整欄覆寫、不是增減；要清空時設成 `null`。
-- 勾選框寫 `__YES__`／`__NO__`。
+- 寫完馬上要讀回或要用到結果時（認領、開卡），帶 `allow_async: false`；否則寫入可能還沒生效，讀回的是舊值。帶了仍回傳 `async_task` 時，用 `notion-get-async-task` 等到 `succeeded` 再讀回。
+- 關聯欄位是整欄覆寫、不是增減。
 - 開卡用 `notion-create-pages`，parent 設為 Tasks 的 data source。要保留建立順序時逐張呼叫，不要把多張放進同一次呼叫。
-- 附圖：`notion-create-file-upload` 取得上傳網址 → 照回傳的 `upload_headers` 用 `curl -F file=@<圖片路徑>` POST 上傳 → 把上傳回應裡的 `suggested_markdown` 放進內文。上傳網址只有幾分鐘有效，上傳完立刻開卡。
+- 附圖：`notion-create-file-upload` 取得上傳網址後立刻上傳，網址很快失效；再把上傳回應裡的 `suggested_markdown` 放進內文。
 
 ## 底線
 
@@ -65,4 +63,4 @@ README 的「身分」與「對應專案」會用到這些值：
 - 不要寫入 Agent 是別人的卡，包括把它清空。
 - 未經使用者同意不要新增專案。
 - 狀態欄只用 README 列出的值。
-- 不要呼叫 Notion plugin 的 `tasks:*` 指令（build / plan / setup / explain-diff）和 `notion-spec-to-implementation`：它們用的是另一套欄位與狀態。
+- 不要呼叫 Notion plugin 的 `tasks:*` 指令（build / plan / setup / explain-diff）和 `notion-spec-to-implementation`：它們用的是另一套欄位與狀態。也不要用它的 `create-task`、`create-database-row` 開卡：它們不會照 README 填欄位。
