@@ -9,7 +9,6 @@
 - `skills/<name>/SKILL.md`：一 skill 一目錄，目錄名即 skill 名。
 - `.claude-plugin/plugin.json`：plugin manifest。不寫 `version`，以 commit 為版本。
 - `.claude-plugin/marketplace.json`：marketplace manifest，`source` 指向 repo 根目錄。
-- `package.json`：只作中繼資料，沒有 script、沒有相依套件，不要新增。
 
 本 repo 就是一個 plugin，核心是放個人工作流：plugin 能裝的（skill、指令、subagent、hooks、MCP server）都可以收，全域指示與設定檔不收。搬入前逐檔過一次下一節的檢查，不整包複製。
 
@@ -55,7 +54,7 @@ repo 公開，任何進版控的內容都等同發佈，包含提交訊息與作
 - `SKILL.md` 的 frontmatter 必填 `name`（與目錄名相同）與 `description`（寫清楚何時該啟動、何時不該）。
 - 新增或移除 skill 時，同一個提交一併更新：
   - `README.md` 的 skill 表格，與「裝完的指令帶前綴」那一行。
-  - `.claude-plugin/plugin.json` 與 `.claude-plugin/marketplace.json` 的 `description`（兩份文字相同）。
+  - `.claude-plugin/plugin.json` 的 `description`，與 `.claude-plugin/marketplace.json` 裡 `plugins[0].description`（兩份文字相同）。marketplace 最上層的 `description` 不列 skill 名稱，不必跟著改。
 - 改完後搜尋整個 repo，確認沒有殘留已移除 skill 的名稱。
 
 ## 驗證
@@ -67,7 +66,7 @@ claude plugin validate .
 git status --short
 ```
 
-`validate` 目前會有一則缺 icon 的警告，只影響上架到 plugin 目錄，可忽略；其餘警告或錯誤要處理。
+`validate` 目前會有兩種警告，可忽略：缺 `version`（marketplace 與 plugin 各報一次；刻意不寫，以 commit 為版本），以及缺 icon（只影響上架到 plugin 目錄）。其餘警告或錯誤要處理。
 
 ## 提交與推送
 
