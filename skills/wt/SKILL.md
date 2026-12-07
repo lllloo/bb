@@ -20,7 +20,7 @@ description: 為一件工作開獨立的 git worktree 與分支，並準備好�
 | 短名 | 使用者給了就用；只描述工作時自己取，小寫英數與 `-`，例如「登入頁錯誤訊息不顯示」取 `login-error` |
 | 路徑 | 主 checkout 的同層目錄 `<主 repo 目錄名>-<短名>`，例如 `my_app-login-error` |
 | 分支 | `<類型>/<短名>`，類型從工作內容判斷（`feat`、`fix`、`chore`、`docs`），例如 `fix/login-error` |
-| 基底 | 使用者指定或專案文件寫的整合分支；都沒有就問，不要猜 |
+| 基底 | 使用者指定或專案文件寫的整合分支；都沒有就問，不要猜：基底決定分支帶著哪些提交，從 repo 看不出使用者要哪一個 |
 
 主 checkout 是 `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`。
 
@@ -45,8 +45,8 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 - 專案有 worktree 的環境腳本就用它。
 - 沒有腳本時，`.env` 這類本機檔告知使用者後從主 checkout 複製；相依套件重裝或整個複製，不要 symlink，否則自動載入會沿實體路徑解析回主 checkout。
 - 每個 worktree 的對外埠要不同，也要避開主 checkout 在用的。用腳本自動挑空埠時，先一次分配好再平行啟動：空埠在服務起來前不算被佔，同時挑會挑到同一個。
-- 容器的 project 名稱，以及設定檔裡寫死的容器名稱，每個 worktree 要不同。
-- 綁定主 checkout 的驗證（固定埠、固定容器名稱的那些）不在 worktree 跑，告訴使用者留到合回後在主 checkout 跑。
+- Compose 的 project 名稱預設取目錄名，worktree 目錄不同就不會撞。複製來的 `.env` 有 `COMPOSE_PROJECT_NAME`，或設定檔寫了 `name:`、`container_name:` 時，兩邊會變成同一組容器，這幾個值每個 worktree 要改成不同的。
+- 綁定主 checkout 的驗證（固定埠、固定容器名稱的那些）不在 worktree 跑：它們連到的是主 checkout 的服務，測到的不是這個 worktree 的程式。告訴使用者留到合回後在主 checkout 跑。
 
 ## 移除
 
@@ -68,4 +68,4 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 
 - 未經使用者同意，不 merge、不 push、不刪分支。
 - 還有未合併或未提交工作的 worktree，不用 `--force`、`git branch -D`、`rm -rf` 處理。
-- 只動使用者點名的，或這次自己開的 worktree。
+- 只動使用者點名的，或這次自己開的 worktree；其他的可能有別的 session 正在用。
