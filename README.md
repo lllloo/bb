@@ -26,7 +26,7 @@
 /plugin install bb --marketplace lllloo/bb
 ```
 
-裝完的指令帶前綴：`/bb:nt`、`/bb:wt`、`/bb:herdr-delegate`、`/bb:ask-pm`、`/bb:git-tidy`。
+裝完的指令帶前綴 `bb:`，例如 `/bb:nt`。
 
 更新：
 

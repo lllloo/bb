@@ -1,6 +1,6 @@
 {
   "name": "bb",
-  "description": "個人工作流：Notion 任務看板（nt）、開 git worktree（wt）、用 Herdr 派工給其他 agent（herdr-delegate）、把問題整理給 PM（ask-pm）、整理 commit 與分支（git-tidy）",
+  "description": "個人工作流的 skill 集合，清單見 README",
   "author": {
     "name": "lllloo"
   },

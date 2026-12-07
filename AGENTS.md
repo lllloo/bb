@@ -52,9 +52,7 @@ repo 公開，任何進版控的內容都等同發佈，包含提交訊息與作
 ## 新增、修改、移除 skill
 
 - `SKILL.md` 的 frontmatter 必填 `name`（與目錄名相同）與 `description`（寫清楚何時該啟動、何時不該）。
-- 新增或移除 skill 時，同一個提交一併更新：
-  - `README.md` 的 skill 表格，與「裝完的指令帶前綴」那一行。
-  - `.claude-plugin/plugin.json` 的 `description`，與 `.claude-plugin/marketplace.json` 裡 `plugins[0].description`（兩份文字相同）。marketplace 最上層的 `description` 不列 skill 名稱，不必跟著改。
+- 新增或移除 skill 時，同一個提交一併更新 `README.md` 的 skill 表格。skill 清單只列在這一處：README 的前綴說明與兩份 manifest 的 `description` 刻意不列 skill 名稱，不必跟著改。
 - 改完後搜尋整個 repo，確認沒有殘留已移除 skill 的名稱。
 
 ## 驗證
