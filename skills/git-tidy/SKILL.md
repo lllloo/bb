@@ -20,4 +20,4 @@ disable-model-invocation: true
 - rebase：先 `git fetch origin`，接到 `origin/<主線>` 上，不用本機的主線分支（可能是舊的）。fetch 要寫出 `origin`：不帶 remote 時抓的是目前分支上游所在的 remote，不一定是它。要搬的 commit（`git log origin/<主線>..HEAD`）裡有已經 push 過的就停下，回報是哪幾個，問使用者要怎麼做：rebase 會讓它們換編號，之後要 force push 才推得上去。還沒 push 的是 `git log HEAD --not --remotes` 列出的那些，其餘就是 push 過的。
 - 壓平：只動還沒 push 的 commit。不開備份分支，回報整理前的 commit 編號。
 - 合併與 push 不在自行判斷的範圍，使用者講了才做：合進主線、推上遠端都可能觸發部署。整理完只回報接下來可以做什麼。
-- 合併：把目前分支合進主線，用 `--no-ff`。只動講到的分支，不順手合進或推到其他分支；不開 MR／PR，除非明講。
+- 合併：把目前分支合進主線，用 `--no-ff`。合之前先 `git fetch origin`，本機主線落後就快轉到 `origin/<主線>`（`git merge --ff-only`），兩邊分叉就停下來問：合進舊的本機主線，遠端已有的 commit 會被排到分支那一側，分叉也不會被發現。只動講到的分支，不順手合進或推到其他分支；不開 MR／PR，除非明講。
