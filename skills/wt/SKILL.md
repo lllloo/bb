@@ -1,26 +1,30 @@
 ---
 name: wt
-description: git worktree 工作流：為一件工作開獨立的 worktree 與分支、準備環境、合回前試算衝突、移除。只在使用者輸入 /wt，或明講要開、列出、合回、移除 worktree 時使用；使用者沒提到 worktree 時不要自行開。
+description: 為一件工作開獨立的 git worktree 與分支，並準備好能工作的環境；也能列出與移除。只在使用者輸入 /wt，或明講要開、列出、移除 worktree 時使用；使用者沒提到 worktree 時不要自行開。
 ---
 
-# wt：git worktree 工作流
+# wt：開 git worktree
 
-一件工作一個 worktree、一條分支。專案的 `AGENTS.md`、`CLAUDE.md`、`README` 或 `scripts/` 對 worktree 有規定或腳本時照專案的，本檔只補專案沒寫的部分。
+一件工作一個 worktree、一條分支，和主 checkout 互不干擾。專案的 `AGENTS.md`、`CLAUDE.md`、`README` 或 `scripts/` 對 worktree 有規定或腳本時照專案的，本檔只補專案沒寫的部分。
 
+- `/wt <短名或要做的事>`：開。
 - `/wt`：列出每個 worktree 的路徑、分支、有無未提交變更、是否已合回。
-- `/wt <短名>`：開。
-- `/wt merge <短名>`：合回。
 - `/wt rm <短名>`：移除。
+
+合回整合分支不在本檔範圍，照專案的流程或使用者當下的指示做。
 
 ## 開
 
 | 項目 | 預設 |
 |---|---|
-| 路徑 | 主 checkout 的同層目錄 `<主 repo 目錄名>-<短名>`，例如 `my_app-login-fix` |
-| 分支 | `<類型>/<短名>`，例如 `fix/login-fix` |
+| 短名 | 使用者給了就用；只描述工作時自己取，小寫英數與 `-`，例如「登入頁錯誤訊息不顯示」取 `login-error` |
+| 路徑 | 主 checkout 的同層目錄 `<主 repo 目錄名>-<短名>`，例如 `my_app-login-error` |
+| 分支 | `<類型>/<短名>`，類型從工作內容判斷（`feat`、`fix`、`chore`、`docs`），例如 `fix/login-error` |
 | 基底 | 使用者指定或專案文件寫的整合分支；都沒有就問，不要猜 |
 
 主 checkout 是 `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`。
+
+問基底時，把主 checkout 目前的分支與 `origin` 的預設分支列成選項，連同要用的短名、路徑、分支一起給使用者確認，問完再建立。
 
 ```bash
 git worktree add -b <分支> <路徑> <基底>
@@ -31,6 +35,8 @@ git worktree add -b <分支> <路徑> <基底>
 - 本地整合分支與 `origin` 不一致時，告訴使用者差幾個提交，問從哪一邊開。
 - 要讓目前的 session 進去工作：Claude Code 用 `EnterWorktree` 帶 `path`，其他工具把工作目錄換成該路徑。
 
+開好後回報路徑、分支，以及基底是哪個提交。
+
 ## 環境
 
 worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會跟過來。
@@ -38,16 +44,9 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 - 先問使用者要不要獨立的執行環境。只改程式不需要；要跑測試或實測才需要。
 - 專案有 worktree 的環境腳本就用它。
 - 沒有腳本時，`.env` 這類本機檔告知使用者後從主 checkout 複製；相依套件重裝或整個複製，不要 symlink，否則自動載入會沿實體路徑解析回主 checkout。
-- 同時起多個環境時，先分配好每個的對外埠再啟動。臨時挑空埠在服務起來前不佔埠，平行執行會挑到同一個。
+- 每個 worktree 的對外埠要不同，也要避開主 checkout 在用的。用腳本自動挑空埠時，先一次分配好再平行啟動：空埠在服務起來前不算被佔，同時挑會挑到同一個。
 - 容器的 project 名稱，以及設定檔裡寫死的容器名稱，每個 worktree 要不同。
-- 綁定主 checkout 的驗證（固定埠、固定容器名稱的那些）不在 worktree 跑，記成「合回後待辦」。
-
-## 合回
-
-1. 試算衝突：`git merge-tree --write-tree <整合分支> <分支>`。結束碼 0 可以乾淨合併，1 有衝突並列出檔案；這個指令不動任何分支。
-2. 向使用者報告試算結果與合併方式，同意後才合。每一次合併都要當次同意。
-3. 多支時一支一支合，合完一支再對新的整合分支試算下一支。
-4. 合完跑專案的驗證與「合回後待辦」。文字合得起來不代表行為正確。不自動 push。
+- 綁定主 checkout 的驗證（固定埠、固定容器名稱的那些）不在 worktree 跑，告訴使用者留到合回後在主 checkout 跑。
 
 ## 移除
 
@@ -55,13 +54,15 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 
 1. `git log <整合分支>..<分支> --oneline` 與 `git -C <路徑> status --short` 都是空的才繼續，否則停下來問。
 2. 收環境：用專案的腳本，或停掉並移除這個 worktree 的容器與資料卷。
-3. `git worktree remove <路徑>`。出現 `Permission denied` 是容器以 root 建立的檔案，用一次性容器刪掉再移除：
+3. 先找有沒有不屬於自己的檔案：`find <路徑> ! -user "$(id -un)" -print -quit`。有輸出就是容器以 root 建立的東西（相依套件、建置輸出）。確認它們都是被 git 忽略的產物後，用一次性容器刪掉：
 
    ```bash
    docker run --rm -v <路徑>:/w alpine rm -rf /w/<目錄>
    ```
 
-4. `git branch -d <分支>`。分支要等 worktree 移除後才刪得掉。
+   這一步要在移除之前做。`git worktree remove` 碰到刪不掉的檔案會中途失敗，這時 worktree 的登記已經消失，目錄卻只刪了一半。
+4. `git worktree remove <路徑>`。
+5. `git branch -d <分支>`。分支要等 worktree 移除後才刪得掉。
 
 ## 底線
 
