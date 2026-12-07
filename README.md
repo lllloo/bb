@@ -5,6 +5,7 @@
 | skill | 說明 |
 |---|---|
 | `nt` | Notion 任務看板（Projects / Tasks）：認領、開立任務，回報進度與卡住 |
+| `wt` | git worktree 工作流：開 worktree 與分支、準備環境、合併前試算衝突、清理移除 |
 
 ### `nt` 的前提
 
@@ -18,7 +19,7 @@
 /plugin install bb --marketplace lllloo/bb
 ```
 
-裝完的指令帶前綴：`/bb:nt`。
+裝完的指令帶前綴：`/bb:nt`、`/bb:wt`。
 
 更新：
 
