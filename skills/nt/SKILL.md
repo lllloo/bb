@@ -42,7 +42,6 @@ README 的「身分」與「對應專案」會用到這些值：
 ## 讀看板
 
 - 列專案、列卡一律用 `notion-query-data-sources` 的 `mode: "view"`，傳 README 指定的 view 網址。view 模式不佔額度。
-- 不要用 SQL 或 rows 模式：非 Business 方案整個工作區共用額度，用完要等最多 60 分鐘。
 - view 已套用自己的篩選與排序；讀回後自己再篩需要的列，保持原順序。回應有 `has_more` 時，用 `next_cursor` 當 `start_cursor` 續讀。
 - 勾選框讀回為 `__YES__`／`__NO__`。
 - 讀單張卡用 `notion-fetch`。
