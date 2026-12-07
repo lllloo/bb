@@ -1,6 +1,6 @@
 ---
 name: git-tidy
-description: 整理還沒送出去的 commit：看目前的狀態，自行判斷要不要 rebase、要不要壓平，做完回報；也包含合併分支時的預設。只在使用者輸入 /git-tidy 時使用，不自動載入。
+description: 整理還沒送出去的 commit：看目前的狀態，自行判斷要不要 rebase、要不要壓平，做完回報；也包含合併分支時的預設。只在使用者輸入 /git-tidy，或明講要整理 commit、壓平、rebase 或合併分支時使用；一般提交、看 git 狀態或單純討論 git 時不要用。
 disable-model-invocation: true
 ---
 
