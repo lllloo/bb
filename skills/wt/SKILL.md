@@ -52,7 +52,7 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 
 照這個順序做：
 
-1. `git log <整合分支>..<分支> --oneline` 與 `git -C <路徑> status --short` 都是空的才繼續，否則停下來問。
+1. `git log <整合分支>..<分支> --oneline` 與 `git -C <路徑> status --short` 都是空的才繼續。有輸出就把內容列給使用者，停下來問要先合回，還是丟掉。使用者看過後明講要丟掉才繼續，這時第 4 步加 `--force`、第 5 步改用 `-D`：`git worktree remove` 碰到未提交或未追蹤的檔案會拒絕，`git branch -d` 碰到沒合回的提交會拒絕。整合分支用 squash 或 rebase 合併時，內容已經合回，這份清單仍然不是空的，同樣由使用者確認後用 `-D`。
 2. 收環境：用專案的腳本，或停掉並移除這個 worktree 的容器與資料卷。
 3. 先找有沒有不屬於自己的檔案：`find <路徑> ! -user "$(id -un)" -print -quit`。有輸出就是容器以 root 建立的東西（相依套件、建置輸出）。確認它們都是被 git 忽略的產物後，用一次性容器刪掉：
 
@@ -67,5 +67,5 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 ## 底線
 
 - 未經使用者同意，不 merge、不 push、不刪分支。
-- 還有未合併或未提交工作的 worktree，不用 `--force`、`git branch -D`、`rm -rf` 處理。
+- 還有未合併或未提交工作的 worktree，使用者看過清單、明講要丟掉之前，不用 `--force`、`git branch -D`、`rm -rf` 處理。
 - 只動使用者點名的，或這次自己開的 worktree；其他的可能有別的 session 正在用。
