@@ -49,6 +49,10 @@ case "$action" in
       [ -f "$target" ] || { echo "找不到檔案：$target" >&2; exit 2; }
       target=$(cd "$(dirname "$target")" && pwd)/$(basename "$target")
       check_name "$(basename "$target")"
+      # 只擋新加進來的；stop 不擋，先前分享的大寫檔名才移得掉。
+      case "$(basename "$target")" in
+        *[[:upper:]]*) echo "檔名要用小寫：Windows 的檔名不分大小寫，網址比對卻分，只差大小寫的兩個檔會被當成同一個。" >&2; exit 2 ;;
+      esac
     fi
     ;;
   stop)
