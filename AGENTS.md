@@ -52,6 +52,9 @@ repo 公開，任何進版控的內容都等同發佈，包含提交訊息與作
 ## 新增、修改、移除 skill
 
 - `SKILL.md` 的 frontmatter 必填 `name`（與目錄名相同）與 `description`（寫清楚何時該啟動、何時不該）。
+- frontmatter 預設加 `disable-model-invocation: true`，只在使用者打 `/bb:<name>` 時執行：使用者的決定。這個欄位是 Claude Code 的擴充，用 `npx skills` 裝到其他工具時不一定生效，所以 `description` 仍要寫清楚何時該啟動。
+- skill 內引用自己的檔案用相對於 skill 目錄的路徑（如 `scripts/x.sh`），不用 `${CLAUDE_SKILL_DIR}` 這類只有單一工具會替換的變數：Agent Skills 規格的寫法，各工具都通用。
+- 一支 skill 要照另一支 bb skill 做時，寫成讀 `../<name>/SKILL.md`，不靠工具載入 skill 的功能：有些工具會擋下關掉自動啟動的 skill，例如 Claude Code 的 Skill 工具。讀不到時的退路也要寫，`npx skills` 逐支安裝時另一支可能不在。
 - 新增或移除 skill 時，同一個提交一併更新 `README.md` 的 skill 表格。skill 清單只列在這一處：README 的前綴說明與兩份 manifest 的 `description` 刻意不列 skill 名稱，不必跟著改。
 - 改完後搜尋整個 repo，確認沒有殘留已移除 skill 的名稱。
 

@@ -1,6 +1,7 @@
 ---
 name: nt
 description: Notion 任務看板（Projects / Tasks）：認領、開立任務，回報進度與卡住。只在使用者輸入 /nt、或提到 Notion 任務卡、看板或 Projects / Tasks 時使用；沒提到就不要碰看板。
+disable-model-invocation: true
 ---
 
 # nt：Notion 任務流程

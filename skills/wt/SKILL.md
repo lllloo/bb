@@ -1,6 +1,7 @@
 ---
 name: wt
 description: 為一件工作開獨立的 git worktree 與分支，並準備好能工作的環境；也能列出與移除。只在使用者輸入 /wt，或明講要開、列出、移除 worktree 時使用；使用者沒提到 worktree 時不要自行開。
+disable-model-invocation: true
 ---
 
 # wt：開 git worktree

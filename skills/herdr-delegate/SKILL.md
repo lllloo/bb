@@ -1,6 +1,7 @@
 ---
 name: herdr-delegate
 description: 用 Herdr 把一件或多件事派給新開的 coding agent：每件事一個分頁、一個 agent，會改檔的各自在獨立的 worktree 裡做，等它們做完並收回結果。只在使用者輸入 /herdr-delegate，或明講要用 Herdr 委派、派工、另開分頁叫別的 agent 做時使用；任務只是適合平行或背景處理、使用者沒提到 Herdr 時不要用。需要在 Herdr 內執行（HERDR_ENV=1）。
+disable-model-invocation: true
 ---
 
 # herdr-delegate：用 Herdr 派工給其他 agent
@@ -47,7 +48,7 @@ description: 用 Herdr 把一件或多件事派給新開的 coding agent：每�
 
 全部準備好才啟動 agent，agent 一進去就能開工。
 
-- 開 worktree 照 `wt` skill：路徑、分支命名、環境的規則都在那裡。基底與要不要獨立環境用前面定好的，不必再照 `wt` 問一次。沒有 `wt` skill 時，用 `git worktree add -b <分支> <路徑> <基底>`，路徑放在主 checkout 的同層目錄。
+- 開 worktree 照 `wt`：讀 `../wt/SKILL.md` 照做，路徑、分支命名、環境的規則都在那裡。不靠工具載入 skill 的功能：`wt` 關掉了自動啟動，有些工具會擋下。基底與要不要獨立環境用前面定好的，不必再照 `wt` 問一次。讀不到這個檔時，用 `git worktree add -b <分支> <路徑> <基底>`，路徑放在主 checkout 的同層目錄。
 - 要獨立環境的，每個 worktree 的資料庫、埠與容器名稱要不同，先一次分配好再啟動，並把各自的連線資訊與埠記下來，寫進交辦內容。
 
 ## 開 agent
@@ -91,7 +92,7 @@ description: 用 Herdr 把一件或多件事派給新開的 coding agent：每�
 用本 skill 目錄下的腳本，放到背景執行，每個 agent 一支：
 
 ```bash
-<本 skill 目錄>/scripts/wait-agent.sh <名稱> <回報檔>
+scripts/wait-agent.sh <名稱> <回報檔>
 ```
 
 它印出一行結果後結束：
@@ -117,7 +118,7 @@ description: 用 Herdr 把一件或多件事派給新開的 coding agent：每�
 - 全部回來後給使用者一張表：名稱、結果、分支與提交數、沒做完或需要決定的事。
 - 合回整合分支不在本檔範圍，照專案的流程或使用者當下的指示做。
 - 回報檔讀完就關掉該件的分頁（`herdr tab close <tab ID>`），不必問使用者：結果已經在回報檔裡。沒有回報檔就停下的不關，使用者要過去回答或檢查。
-- worktree 留著，裡面是還沒合回的工作。使用者說要收才照 `wt` skill 移除，它要比對的整合分支就是這件事的基底。
+- worktree 留著，裡面是還沒合回的工作。使用者說要收才照 `wt`（同樣讀檔）移除，它要比對的整合分支就是這件事的基底。
 
 ## 底線
 

@@ -26,7 +26,7 @@
 /plugin install bb --marketplace lllloo/bb
 ```
 
-裝完的指令帶前綴 `bb:`，例如 `/bb:nt`。
+裝完的指令帶前綴 `bb:`，例如 `/bb:nt`。skill 都不會自動啟動，要打指令才會執行。
 
 更新：
 
