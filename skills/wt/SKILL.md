@@ -46,7 +46,7 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 - 專案有 worktree 的環境腳本就用它。
 - 沒有腳本時，`.env` 這類本機檔告知使用者後從主 checkout 複製；相依套件重裝或整個複製，不要 symlink，否則自動載入會沿實體路徑解析回主 checkout。
 - 每個 worktree 的對外埠要不同，也要避開主 checkout 在用的。用腳本自動挑空埠時，先一次分配好再平行啟動：空埠在服務起來前不算被佔，同時挑會挑到同一個。
-- Compose 的 project 名稱預設取目錄名，worktree 目錄不同就不會撞。複製來的 `.env` 有 `COMPOSE_PROJECT_NAME`，或設定檔寫了 `name:`、`container_name:` 時，兩邊會變成同一組容器，這幾個值每個 worktree 要改成不同的。
+- Compose 的 project 名稱預設取目錄名，worktree 目錄不同就不會撞。複製來的 `.env` 有 `COMPOSE_PROJECT_NAME`，或設定檔寫了 `name:`、`container_name:` 時，兩邊會變成同一組容器，這幾個值每個 worktree 要改成不同的。volume 寫了固定的 `name:` 時也要改：固定的名稱不會加上 project 前綴，兩邊用的是同一個資料卷。
 - 綁定主 checkout 的驗證（固定埠、固定容器名稱的那些）不在 worktree 跑：它們連到的是主 checkout 的服務，測到的不是這個 worktree 的程式。告訴使用者留到合回後在主 checkout 跑。
 
 ## 移除
@@ -56,7 +56,7 @@ worktree 只有進版控的檔案，`.env`、相依套件、資料庫都不會�
 1. `git log <整合分支>..<分支> --oneline` 與 `git -C <路徑> status --short` 都是空的才繼續。有輸出就把內容列給使用者，停下來問要先合回，還是丟掉。使用者看過後明講要丟掉才繼續，這時第 4 步加 `--force`、第 5 步改用 `-D`：`git worktree remove` 碰到未提交或未追蹤的檔案會拒絕；`git branch -d` 比對的是分支的上游，沒有上游時比對目前的 HEAD，不比對整合分支，所以有沒有合回以這一步的清單為準，不靠 `-d` 把關。整合分支用 squash 或 rebase 合併時，內容已經合回，這份清單仍然不是空的，同樣由使用者確認後用 `-D`。
 
    這兩份清單都看不到被 git 忽略的檔（`.env` 這類本機檔），它們會跟著 worktree 一起刪，不會有提示。告訴使用者，問有沒有改過、要留下來的。
-2. 收環境：用專案的腳本，或停掉並移除這個 worktree 的容器與資料卷。
+2. 收環境：用專案的腳本，或停掉並移除這個 worktree 的容器與資料卷。資料卷只移除確定是這個 worktree 自己的；名稱和主 checkout 相同的是共用的，刪掉的是主 checkout 的資料。
 3. 先找有沒有不屬於自己的檔案：`find <路徑> ! -user "$(id -un)" -print -quit`。有輸出就是容器以 root 建立的東西（相依套件、建置輸出）。確認它們都是被 git 忽略的產物後，用一次性容器刪掉：
 
    ```bash
