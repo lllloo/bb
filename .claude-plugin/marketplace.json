@@ -8,7 +8,7 @@
     {
       "name": "bb",
       "source": "./",
-      "description": "個人工作流：Notion 任務看板（nt）、開 git worktree（wt）、用 Herdr 派工給其他 agent（herdr-delegate）、把問題整理給 PM（ask-pm）"
+      "description": "個人工作流：Notion 任務看板（nt）、開 git worktree（wt）、用 Herdr 派工給其他 agent（herdr-delegate）、把問題整理給 PM（ask-pm）、整理 commit 與分支（git-tidy）"
     }
   ]
 }

@@ -8,6 +8,7 @@
 | `wt` | 為一件工作開獨立的 git worktree 與分支並準備環境，也能列出與移除 |
 | `herdr-delegate` | 用 Herdr 把一件或多件事派給新開的 agent：每件事一個分頁，會改檔的各在獨立的 worktree，等它們做完並收回結果 |
 | `ask-pm` | 把要 PM 決定的問題整理成可以直接貼的訊息、一頁提問頁，或一份放進專案讓 PM 自己問 AI 的題目檔；提問頁能開給同一個區網的人看 |
+| `git-tidy` | 整理還沒送出去的 commit：看目前的狀態自行判斷要不要 rebase、壓平，做完回報；合併與 push 要另外講 |
 
 ### `nt` 的前提
 
@@ -25,7 +26,7 @@
 /plugin install bb --marketplace lllloo/bb
 ```
 
-裝完的指令帶前綴：`/bb:nt`、`/bb:wt`、`/bb:herdr-delegate`、`/bb:ask-pm`。
+裝完的指令帶前綴：`/bb:nt`、`/bb:wt`、`/bb:herdr-delegate`、`/bb:ask-pm`、`/bb:git-tidy`。
 
 更新：
 
