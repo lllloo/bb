@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【標題】</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1f2328;--muted:#57606a;--line:#d8dee4;--accent:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--text:#e6e8eb;--muted:#a3abb5;--line:#3a3f47;--accent:#7cb7f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 18px 120px}
+h1{font-size:26px;line-height:1.35;margin:0 0 10px}
+h2{font-size:20px;margin:34px 0 12px}
+h2 small{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
+h3{font-size:18px;line-height:1.5;margin:0 0 8px;display:flex;gap:10px}
+h3 i{font-style:normal;color:var(--accent);min-width:26px}
+h3 u{text-decoration:none;font-size:13px;font-weight:400;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 6px;margin-left:8px;white-space:nowrap}
+p{margin:0 0 10px;color:var(--muted)}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 14px}
+article img{display:block;max-width:100%;border:1px solid var(--line);border-radius:6px;margin:0 0 10px}
+article label{display:flex;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
+article label:hover{background:var(--bg)}
+article input[type=radio]{margin-top:9px;accent-color:var(--accent)}
+em{font-style:normal;font-size:13px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 6px;margin-left:8px;white-space:nowrap}
+textarea{width:100%;font:inherit;font-size:15px;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;min-height:44px;resize:vertical}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:14px;justify-content:center;align-items:center}
+button{font:inherit;background:var(--accent);color:var(--card);border:0;border-radius:6px;padding:8px 20px;cursor:pointer}
+#manual{display:block;max-width:780px;height:320px;margin:0 auto 110px}
+</style>
+<main>
+<h1>【標題】</h1>
+<p>【一兩句：為什麼要問，哪幾題最急、擋住什麼。】</p>
+<p>答完按最下面的「複製回答」，把內容貼回給工程師。這一頁不會存檔，關掉前請先複製。</p>
+
+<!--
+  一題一個 <article>，data-t 是題目。題號、標題、單選的分組、「補充」欄位由下方的 script 產生，不要自己寫。
+  data-tag 是題目旁的小標，例如「最急」，沒有就不寫。
+  選項的文字就是回答裡會出現的文字；<em>建議</em> 不會被算進去。
+  圖片用 data: URI 內嵌：分享時只送這一個檔案，連到外部的圖對方看不到。
+  下面兩個區塊是範例，不需要的整段刪掉。
+-->
+
+<h2>請確認 <small>已經有決定，同意就選同意。</small></h2>
+
+<article data-t="【題目：一句話寫出要確認的事】">
+  <p>【現況，以及為什麼這樣決定。】</p>
+  <p>【例：用實際的資料或數字說明。】</p>
+  <label><input type="radio"> 同意</label>
+  <label><input type="radio"> 不同意（請在補充寫原因）</label>
+</article>
+
+<h2>請選擇</h2>
+
+<article data-t="【題目：一句話寫出要決定的事】" data-tag="最急">
+  <p>【現況，以及為什麼要問。】</p>
+  <p>【例：用實際的資料或數字說明。】</p>
+  <img src="data:image/png;base64,【截圖】" alt="【截圖說明】">
+  <label><input type="radio"> 【選項：選了之後畫面或流程會怎樣】<em>建議</em></label>
+  <label><input type="radio"> 【選項：選了之後畫面或流程會怎樣】</label>
+</article>
+
+</main>
+<footer><span id="count"></span><button id="copy" type="button">複製回答</button></footer>
+<script>
+const articles = [...document.querySelectorAll('article[data-t]')];
+articles.forEach((a, i) => {
+  const n = i + 1;
+  const h = document.createElement('h3');
+  const no = document.createElement('i'); no.textContent = n;
+  const title = document.createElement('span'); title.textContent = a.dataset.t;
+  if (a.dataset.tag) { const tag = document.createElement('u'); tag.textContent = a.dataset.tag; title.append(tag); }
+  h.append(no, title); a.prepend(h);
+  a.querySelectorAll('input[type=radio]').forEach(r => {
+    const label = r.closest('label').cloneNode(true);
+    label.querySelectorAll('em').forEach(e => e.remove());
+    r.name = 'q' + n; r.value = label.textContent.trim();
+  });
+  const note = document.createElement('textarea');
+  note.placeholder = '補充（可不填）'; note.setAttribute('aria-label', '第 ' + n + ' 題補充');
+  a.append(note);
+});
+const count = document.getElementById('count'), copy = document.getElementById('copy');
+const picked = a => (a.querySelector('input[type=radio]:checked') || {}).value || '';
+const noted = a => a.querySelector('textarea').value.trim();
+const refresh = () => { count.textContent = '已答 ' + articles.filter(a => picked(a) || noted(a)).length + '／' + articles.length; };
+document.addEventListener('input', refresh); refresh();
+const answers = () => [
+  document.title,
+  '回覆時間：' + new Date().toLocaleString('zh-TW', { hour12: false }),
+  ...articles.map((a, i) => '\n' + (i + 1) + '. ' + a.dataset.t + '\n   → ' + (picked(a) || '（未選）') + (noted(a) ? '\n   補充：' + noted(a).replace(/\n/g, ' ') : ''))
+].join('\n');
+copy.onclick = async () => {
+  const text = answers();
+  document.getElementById('manual')?.remove();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const box = document.createElement('textarea');
+    box.id = 'manual'; box.value = text; document.body.append(box); box.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    if (ok) box.remove(); else { box.scrollIntoView({ block: 'center' }); box.select(); }
+  }
+  copy.textContent = ok ? '已複製' : '請手動複製上方文字';
+  setTimeout(() => { copy.textContent = '複製回答'; }, 2500);
+};
+</script>
+</html>
