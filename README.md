@@ -6,10 +6,15 @@
 |---|---|
 | `nt` | Notion 任務看板（Projects / Tasks）：認領、開立任務，回報進度與卡住 |
 | `wt` | 為一件工作開獨立的 git worktree 與分支並準備環境，也能列出與移除 |
+| `herdr-delegate` | 用 Herdr 把一件或多件事派給新開的 agent：每件事一個分頁，會改檔的各在獨立的 worktree，等它們做完並收回結果 |
 
 ### `nt` 的前提
 
 `nt` 本身只講怎麼操作 Notion，看板的規則（欄位、狀態、認領與完成的流程）寫在 Notion 工作區裡標題為 `nt README` 的頁面，每個 session 第一次用到看板時讀取。工作區裡沒有這一頁，或同名頁面不只一個，`nt` 會停下來問。
+
+### `herdr-delegate` 的前提
+
+要在 [Herdr](https://github.com/herdrdev/herdr) 裡執行。操作 Herdr 的語法與安全規則沿用官方的 `herdr` skill，沒安裝時會改讀 `herdr --skill` 印出的內容。開 worktree 時照 `wt`。
 
 ## 安裝
 
@@ -19,7 +24,7 @@
 /plugin install bb --marketplace lllloo/bb
 ```
 
-裝完的指令帶前綴：`/bb:nt`、`/bb:wt`。
+裝完的指令帶前綴：`/bb:nt`、`/bb:wt`、`/bb:herdr-delegate`。
 
 更新：
 
