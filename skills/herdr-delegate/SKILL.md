@@ -93,9 +93,10 @@ description: 用 Herdr 把一件或多件事派給新開的 coding agent：每�
 | `<名稱> idle` | 12 | 停下 180 秒，沒有回報檔 | 讀畫面：在等背景工作就再跑一次腳本；在提問就轉給使用者 |
 | `<名稱> blocked` | 10 | 持續 200 秒都在等確認 | 讀畫面，把問題轉給使用者 |
 | `<名稱> gone` | 11 | agent 已不在 | 讀該 pane 的畫面，回報使用者 |
+| `<名稱> unreachable` | 13 | 連續 60 秒問不到 Herdr | 用 `herdr agent list` 確認 Herdr 還在：恢復了就再跑一次腳本，否則回報使用者 |
 | `<名稱> timeout` | 124 | 超過 4 小時 | 回報使用者 |
 
-`blocked` 要持續一段時間才回報，是因為有些確認框過一陣子會自己略過。秒數是預設值，可用環境變數 `WAIT_IDLE_GRACE`、`WAIT_BLOCKED_GRACE`、`WAIT_MAX` 調整。
+`blocked` 要持續一段時間才回報，是因為有些確認框過一陣子會自己略過。秒數是預設值，可用環境變數 `WAIT_IDLE_GRACE`、`WAIT_BLOCKED_GRACE`、`WAIT_UNREACHABLE_GRACE`、`WAIT_MAX` 調整。
 
 中途要看進度：`herdr agent read <名稱> --source visible`。對方 `working` 時要求較多行會回 `agent_not_idle`。
 
