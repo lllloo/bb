@@ -7,6 +7,7 @@
 #   share.sh status
 #
 # 所有分享共用一個埠（預設 8765），用檔名區分：http://<區網 IP>:<埠>/<檔名>。
+# 網址裡的檔名一律是小寫：Windows 的檔名不分大小寫，網址比對卻分，所以分享時把檔名轉成小寫。
 # start 把檔案複製到 Windows 的 %LOCALAPPDATA%\ask-pm\share，監聽的程式只回應這個資料夾裡的檔案，
 # 其他路徑一律 404，而且只綁指定的那個區網 IP。檔案改了要再 start 一次（加 --replace）才會更新。
 #
@@ -49,10 +50,6 @@ case "$action" in
       [ -f "$target" ] || { echo "找不到檔案：$target" >&2; exit 2; }
       target=$(cd "$(dirname "$target")" && pwd)/$(basename "$target")
       check_name "$(basename "$target")"
-      # 只擋新加進來的；stop 不擋，先前分享的大寫檔名才移得掉。
-      case "$(basename "$target")" in
-        *[[:upper:]]*) echo "檔名要用小寫：Windows 的檔名不分大小寫，網址比對卻分，只差大小寫的兩個檔會被當成同一個。" >&2; exit 2 ;;
-      esac
     fi
     ;;
   stop)

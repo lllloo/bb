@@ -43,7 +43,8 @@ switch ($Action) {
     $file = $null
     if ($Path) {
       if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { Fail 'file_not_readable_from_windows' }
-      $file = [IO.Path]::GetFileName($Path)
+      # Windows file names ignore case but URLs are matched exactly, so every shared name is lowercase.
+      $file = [IO.Path]::GetFileName($Path).ToLowerInvariant()
     } elseif (@(Get-Names).Count -eq 0) {
       Fail 'nothing_to_share'
     }
@@ -124,7 +125,7 @@ switch ($Action) {
   'stop' {
     $names = @(Get-Names)
     if ($Name) {
-      if ($names -cnotcontains $Name) { Fail "not_shared $Name" }
+      if ($names -notcontains $Name) { Fail "not_shared $Name" }
       Remove-Item -LiteralPath (Join-Path $dir $Name) -Force
       Write-Output "removed=$Name"
       if (@(Get-Names).Count -eq 0) { Stop-Listeners } else { foreach ($n in @(Get-Names)) { Write-Output "still_shared=$n" } }
