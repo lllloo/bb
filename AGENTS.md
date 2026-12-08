@@ -67,7 +67,7 @@ claude plugin validate .
 git status --short
 ```
 
-`validate` 目前會有兩種警告，可忽略：缺 `version`（marketplace 與 plugin 各報一次；刻意不寫，以 commit 為版本），以及缺 icon（只影響上架到 plugin 目錄）。其餘警告或錯誤要處理。
+`validate` 目前只會有缺 `version` 的警告（marketplace 與 plugin 各報一次；刻意不寫，以 commit 為版本），可忽略。其餘警告或錯誤要處理。
 
 ## 提交與推送
 
