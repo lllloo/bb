@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【標題】</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1f2328;--muted:#57606a;--line:#d8dee4;--accent:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--text:#e6e8eb;--muted:#a3abb5;--line:#3a3f47;--accent:#7cb7f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;line-height:1.35;margin:0 0 10px}
+h2{font-size:19px;margin:0 0 2px}
+p{margin:0 0 10px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:18px;margin:20px 0 14px}
+figure{margin:0}
+.shot{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.shot img{display:block;width:100%}
+.hint{font-size:14px}
+</style>
+<main>
+<h1>【標題：在比什麼】</h1>
+<p>【一句話：要看圖上的哪裡。】</p>
+
+<!--
+  一個選項一個 <figure>，第一個放現在的樣子。視窗夠寬會左右並排，不夠寬自動改成上下，不用自己排。
+  data-crop 是要留下的區塊在原圖上的位置，單位是原圖的像素：「左,上,寬,高」。裁切由下方的 script 處理，
+  各張圖用同一組數字，位置才對得起來。整張都要看就不寫 data-crop，並刪掉最下面那一行提示。
+  配色與 ask-pm 的提問頁相同，改的時候兩邊一起改。
+-->
+
+<div class="pair">
+<figure>
+  <h2>【現在的樣子】</h2>
+  <p>【這一張要注意什麼，一句話。】</p>
+  <div class="shot" data-crop="【左,上,寬,高】"><img src="【圖片】" alt="【圖片說明】"></div>
+</figure>
+<figure>
+  <h2>【選項的名稱】</h2>
+  <p>【和現在差在哪裡，一句話。】</p>
+  <div class="shot" data-crop="【左,上,寬,高】"><img src="【圖片】" alt="【圖片說明】"></div>
+</figure>
+</div>
+<p class="hint">點圖可以切換整張與裁切後的樣子。</p>
+</main>
+<script>
+document.querySelectorAll('.shot[data-crop]').forEach(box => {
+  const img = box.querySelector('img');
+  const [x, y, w, h] = box.dataset.crop.split(',').map(Number);
+  let cropped = true;
+  const apply = () => {
+    box.style.aspectRatio = cropped ? w + '/' + h : '';
+    img.style.width = cropped ? img.naturalWidth / w * 100 + '%' : '';
+    img.style.margin = cropped ? -y / w * 100 + '% 0 0 ' + -x / w * 100 + '%' : '';
+    box.style.cursor = cropped ? 'zoom-in' : 'zoom-out';
+  };
+  if (img.complete) apply(); else img.addEventListener('load', apply);
+  box.addEventListener('click', () => { cropped = !cropped; apply(); });
+});
+</script>
+</html>
