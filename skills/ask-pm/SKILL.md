@@ -56,9 +56,9 @@ disable-model-invocation: true
 **在 WSL 上用本 skill 目錄下的腳本。** 自己在 WSL 裡起服務，區網上的其他電腦連不到（NAT 模式）；改用埠轉送或防火牆規則要系統管理員權限，而且會留在系統裡。腳本把監聽的程式放在 Windows 這一側，只綁一個區網 IP，不需要系統管理員權限。
 
 ```bash
-scripts/share.sh start <檔案>   # 加進分享，印出網址
-scripts/share.sh status         # 列出分享中的網址
-scripts/share.sh stop <檔名>    # 移掉這一批；不給檔名就全部移掉並停止監聽
+scripts/share.sh start <檔案> [--ip <IP>] [--port <埠>]   # 加進分享，印出網址
+scripts/share.sh status                                   # 列出分享中的網址
+scripts/share.sh stop <檔名>                              # 移掉這一批；不給檔名就全部移掉並停止監聽
 ```
 
 所有批次共用一個埠，網址是 `http://<區網 IP>:<埠>/<檔名>`，所以每一批的檔名要不同。輸出是英文的 `key=value`，照字面處理；字面上看不出來的只有這幾個：

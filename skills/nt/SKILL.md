@@ -64,4 +64,4 @@ README 的「身分」與「對應專案」會用到這些值：
 - 不要寫入 Agent 是別人的卡，包括把它清空。
 - 未經使用者同意不要新增專案。
 - 狀態欄只用 README 列出的值。
-- 不要呼叫 Notion plugin 的 `tasks:*` 指令（build / plan / setup / explain-diff）和 `notion-spec-to-implementation`：它們用的是另一套欄位與狀態。也不要用它的 `create-task`、`create-database-row` 開卡：它們不會照 README 填欄位。
+- 不要呼叫 Notion plugin 的 `tasks:*` 指令（build / plan / setup / explain-diff）：它們用的是另一套欄位與狀態。也不要用它的 `create-task`、`create-database-row` 開卡：它們不會照 README 填欄位。
