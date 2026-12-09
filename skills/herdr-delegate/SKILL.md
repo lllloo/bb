@@ -1,6 +1,6 @@
 ---
 name: herdr-delegate
-description: 用 Herdr 把一件或多件事派給新開的 coding agent：每件事一個分頁、一個 agent，會改檔的各自在獨立的 worktree 裡做，等它們做完並收回結果。只在使用者輸入 /herdr-delegate，或明講要用 Herdr 委派、派工、另開分頁叫別的 agent 做時使用；任務只是適合平行或背景處理、使用者沒提到 Herdr 時不要用。需要在 Herdr 內執行（HERDR_ENV=1）。
+description: 用 Herdr 把一件或多件事派給新開的 coding agent：每件事一個 agent，會改檔的各自在獨立的 worktree 裡做、在 sidebar 歸在目前 workspace 底下，等它們做完並收回結果。只在使用者輸入 /herdr-delegate，或明講要用 Herdr 委派、派工、另開分頁叫別的 agent 做時使用；任務只是適合平行或背景處理、使用者沒提到 Herdr 時不要用。需要在 Herdr 內執行（HERDR_ENV=1）。
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 本檔有兩處與 `herdr` skill 的預設不同，使用者啟動本 skill 就是指定這兩點：
 
-- 開在新分頁。它的預設是同一個分頁裡的旁邊 pane。
+- 開在新的分頁或 workspace，不開在同一個分頁裡的旁邊 pane（它的預設）。
 - 一開始就要求對方把回報寫成檔案。它的預設是讀不完整時才要求。
 
 對象是已經開著的 agent（使用者指了名稱、分頁或專案）時，本檔不適用，直接照 `herdr` skill 找到它並送訊息。
@@ -34,7 +34,7 @@ disable-model-invocation: true
 
 | 項 | 怎麼定 |
 |---|---|
-| 名稱 | 每件事一個短名；分頁標籤、agent 名稱、worktree 短名都用它。小寫字母開頭，只用小寫英數與 `-`，最多 32 個字元，不與現有的 agent 重名（`herdr agent list`）：Herdr 對 agent 名稱的限制，不合的要到啟動 agent 才失敗，那時 worktree 與分頁都建好了 |
+| 名稱 | 每件事一個短名；分頁或 workspace 的標籤、agent 名稱、worktree 短名都用它。小寫字母開頭，只用小寫英數與 `-`，最多 32 個字元，不與現有的 agent 重名（`herdr agent list`）：Herdr 對 agent 名稱的限制，不合的要到啟動 agent 才失敗，那時 worktree 與分頁或 workspace 都建好了 |
 | 工作 | 一句話。兩件事會改到同一批檔案時，合成一件或排先後 |
 | 目錄 | 只讀檔、只回報的共用目前目錄。會改檔的各開一個 worktree：多個 agent 在同一個 checkout 改檔，改動會混在一起，其中一個切分支，全部的檔案都跟著換 |
 | 基底 | 開 worktree 才有。預設是主 checkout 目前的分支，使用者指定才換 |
@@ -57,11 +57,19 @@ disable-model-invocation: true
 
 1. `mktemp -d` 建一個暫存目錄（整批共用一個），回報檔定為裡面的 `<名稱>.md`。放在 repo 外，才不會出現在 `git status` 裡。
 2. 把交辦內容寫成同一個目錄下的檔案（見「交辦內容」）。多行文字先寫成檔再送，不必處理 shell 的引號。
-3. 開分頁，從回應記下 pane ID 與 tab ID。`--cwd` 是共用的目前目錄，或這件事的 worktree 路徑：
+3. 開 agent 要用的 pane：
 
-   ```bash
-   herdr tab create --workspace "$HERDR_WORKSPACE_ID" --cwd <絕對路徑> --label <名稱> --no-focus
-   ```
+   - 在 worktree 做的，把 worktree 開成 Herdr workspace，從回應記下 `.result.root_pane.pane_id` 與 `.result.workspace.workspace_id`。用 `worktree open` 而不是 `tab create`：Herdr 會把它當成這個 repo 的 worktree，在 sidebar 縮排歸在目前 workspace 底下，使用者看得出哪些是派出去的。
+
+     ```bash
+     herdr worktree open --workspace "$HERDR_WORKSPACE_ID" --path <worktree 絕對路徑> --label <名稱> --no-focus
+     ```
+
+   - 共用目前目錄的，開分頁，從回應記下 pane ID 與 tab ID：
+
+     ```bash
+     herdr tab create --workspace "$HERDR_WORKSPACE_ID" --cwd <絕對路徑> --label <名稱> --no-focus
+     ```
 
 4. 啟動 agent，送出交辦內容。定好的模型放在 `--` 之後，例如 `-- --model <模型>`：
 
@@ -105,7 +113,7 @@ scripts/wait-agent.sh <名稱> <回報檔>
 | 輸出 | 結束碼 | 意思 | 接下來 |
 |---|---|---|---|
 | `<名稱> reported <回報檔>` | 0 | 回報檔出現，對方也停下了 | 收結果 |
-| `<名稱> reported-unknown <回報檔>` | 15 | 回報檔出現，但 Herdr 判不出對方停了沒 | 收結果；關分頁前先讀畫面，見「收結果」 |
+| `<名稱> reported-unknown <回報檔>` | 15 | 回報檔出現，但 Herdr 判不出對方停了沒 | 收結果；關掉前先讀畫面，見「收結果」 |
 | `<名稱> idle` | 12 | 停下 180 秒，沒有回報檔 | 讀畫面：在等背景工作就再跑一次腳本；在提問就轉給使用者 |
 | `<名稱> unknown` | 14 | Herdr 連續 180 秒判不出狀態，沒有回報檔 | 讀畫面：還在做就再跑一次腳本；停下了就照 `idle` 那一列處理 |
 | `<名稱> blocked` | 10 | 持續 200 秒都在等確認，有沒有回報檔都一樣 | 讀畫面，把問題轉給使用者 |
@@ -123,7 +131,7 @@ scripts/wait-agent.sh <名稱> <回報檔>
 - 在 worktree 做的，用 `git -C <路徑> log <基底>..HEAD --oneline` 與 `git -C <路徑> status --short` 看它實際提交了什麼、還有什麼沒提交。
 - 全部回來後給使用者一張表：名稱、結果、分支與提交數、沒做完或需要決定的事。
 - 合回整合分支不在本檔範圍，照專案的流程或使用者當下的指示做。
-- 回報檔讀完就關掉該件的分頁（`herdr tab close <tab ID>`），不必問使用者：結果已經在回報檔裡。沒有回報檔就停下的不關，使用者要過去回答或檢查。腳本回 `reported-unknown` 的先讀畫面，確認對方停下了才關，還在收尾就等它：這時關分頁會中斷它。
+- 回報檔讀完就關掉該件的分頁或 workspace（`herdr tab close <tab ID>`；worktree 的用 `herdr workspace close <workspace ID>`，只關畫面，checkout 與分支都還在），不必問使用者：結果已經在回報檔裡。沒有回報檔就停下的不關，使用者要過去回答或檢查。腳本回 `reported-unknown` 的先讀畫面，確認對方停下了才關，還在收尾就等它：這時關掉會中斷它。不要用 `herdr worktree remove`：它會刪 checkout，worktree 要照下一點處理。
 - worktree 留著，裡面是還沒合回的工作。使用者說要收才照 `wt`（同樣讀檔）移除，它要比對的整合分支就是這件事的基底。`wt` 要問使用者「被忽略的檔有沒有要留的」那一步自己處理，不必問：用 `git -C <路徑> status --short --ignored` 列出來，都是派工時準備的環境檔或可以重建的產物才移除；有認不出來的，或回報提到要留的，就留著 worktree 告訴使用者。對方可能產生只在本機的資料，回報不一定會寫。讀不到 `../wt/SKILL.md` 時不移除，告訴使用者缺 `wt`、worktree 還留著：移除會刪東西，不在這裡另寫一套流程。
 
 ## 底線
