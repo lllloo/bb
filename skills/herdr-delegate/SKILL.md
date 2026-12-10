@@ -1,6 +1,6 @@
 ---
 name: herdr-delegate
-description: 用 Herdr 把一件或多件事派給新開的 coding agent：每件事一個分頁、一個 agent，會改檔的各自在獨立的 worktree 裡做，等它們做完並收回結果。只在使用者輸入 /herdr-delegate，或明講要用 Herdr 委派、派工、另開分頁叫別的 agent 做時使用；任務只是適合平行或背景處理、使用者沒提到 Herdr 時不要用。需要在 Herdr 內執行（HERDR_ENV=1）。
+description: 用 Herdr 把一件或多件事派給新開的 coding agent：每件事一個分頁、一個 agent，會改檔的各自在獨立的 worktree 裡做，等它們做完並收回結果，使用者說要併時再整併驗證、併回基底。只在使用者輸入 /herdr-delegate，或明講要用 Herdr 委派、派工、另開分頁叫別的 agent 做時使用；任務只是適合平行或背景處理、使用者沒提到 Herdr 時不要用。需要在 Herdr 內執行（HERDR_ENV=1）。
 disable-model-invocation: true
 ---
 
@@ -122,7 +122,7 @@ scripts/wait-agent.sh <名稱> <回報檔>
 - 讀回報檔，不靠 `agent read` 拿回覆。回覆超過一個畫面時，`agent read` 可能只拿得到最後一個畫面，加大 `--lines` 也一樣。
 - 在 worktree 做的，用 `git -C <路徑> log <基底>..HEAD --oneline` 與 `git -C <路徑> status --short` 看它實際提交了什麼、還有什麼沒提交。
 - 全部回來後給使用者一張表：名稱、結果、分支與提交數、沒做完或需要決定的事。
-- 合回整合分支不在本檔範圍，照專案的流程或使用者當下的指示做。
+- 合回整合分支，使用者說要併才做，動手前讀 `references/integrate.md`：驗證全綠才併回，在哪裡驗、怎麼併照狀況選，專案對哪一步有講的那一步照專案的。
 - 回報檔讀完就關掉該件的分頁（`herdr tab close <tab ID>`），不必問使用者：結果已經在回報檔裡。沒有回報檔就停下的不關，使用者要過去回答或檢查。腳本回 `reported-unknown` 的先讀畫面，確認對方停下了才關，還在收尾就等它：這時關分頁會中斷它。
 - worktree 留著，裡面是還沒合回的工作。使用者說要收才照 `wt`（同樣讀檔）移除，它要比對的整合分支就是這件事的基底。`wt` 要問使用者「被忽略的檔有沒有要留的」那一步自己處理，不必問：用 `git -C <路徑> status --short --ignored` 列出來，都是派工時準備的環境檔或可以重建的產物才移除；有認不出來的，或回報提到要留的，就留著 worktree 告訴使用者。對方可能產生只在本機的資料，回報不一定會寫。讀不到 `../wt/SKILL.md` 時不移除，告訴使用者缺 `wt`、worktree 還留著：移除會刪東西，不在這裡另寫一套流程。
 
@@ -130,3 +130,4 @@ scripts/wait-agent.sh <名稱> <回報檔>
 
 - 未經使用者同意，不 push，也不在交辦內容裡要求對方這麼做。
 - 對方畫面上的權限或確認提示，轉給使用者決定，不代為回答。
+- 主 checkout 有未提交的改動、或已經不在基底分支上時不併回，成果留在整併分支上，告訴使用者：併回是在主 checkout 做的，那裡可能有人在用。
