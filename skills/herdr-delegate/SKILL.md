@@ -80,6 +80,12 @@ disable-model-invocation: true
 - 回報檔的路徑。
 - 有獨立環境時，它的資料庫、埠與啟動方式。
 
+這件事會跑測試時，前段寫完先接 `../test/assets/rules.md`：各線照自己的判斷跑，會各跑全套、平行數各自開滿，把機器壓滿。讀不到這個檔（沒裝 `test`）就在前段寫一句「只跑自己改到的測試，全套留給合起來時跑」。
+
+```bash
+cat ../test/assets/rules.md >> <交辦檔>
+```
+
 後段是本 skill 目錄下的規則檔，寫的是界線、回報與提問的方式，前段不必重寫。在 worktree 的接 `assets/rules-worktree.md`，共用目錄的接 `assets/rules-shared.md`：
 
 ```bash

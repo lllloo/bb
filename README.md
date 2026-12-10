@@ -11,6 +11,7 @@
 | `ask-pm` | 把要 PM 決定的問題整理成可以直接貼的訊息、一頁提問頁，或一份放進專案讓 PM 自己問 AI 的題目檔；提問頁能開給同一個區網的人看 |
 | `ask-me` | 把等自己決定的事在對話裡一題一題問完：每題先講現況與例子，畫面有差別的先開圖，全部問完再一起處理 |
 | `git-tidy` | 整理還沒送出去的 commit：看目前的狀態自行判斷要不要 rebase、壓平，做完回報；合併與 push 要另外講 |
+| `test` | 專案的測試怎麼跑：這個階段該跑哪些、平行數開多少、回報寫什麼；也能評估現在的測試該怎麼分層，同意後寫進專案文件 |
 
 ### `nt` 的前提
 
@@ -22,7 +23,7 @@
 
 ### `herdr-delegate` 的前提
 
-要在 [Herdr](https://github.com/herdrdev/herdr) 裡執行。操作 Herdr 的語法與安全規則沿用官方的 `herdr` skill，沒安裝時會改讀 `herdr --skill` 印出的內容。開 worktree 時照 `wt`。
+要在 [Herdr](https://github.com/herdrdev/herdr) 裡執行。操作 Herdr 的語法與安全規則沿用官方的 `herdr` skill，沒安裝時會改讀 `herdr --skill` 印出的內容。開 worktree 時照 `wt`。會跑測試的交辦會接上 `test` 的規則檔，沒裝 `test` 時只帶一句「只跑自己改到的測試」。
 
 ## 安裝
 

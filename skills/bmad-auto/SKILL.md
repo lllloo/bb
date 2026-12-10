@@ -78,7 +78,7 @@ disable-model-invocation: true
 - 前面各則留給這張票的事：別條線的回報裡寫給後續票的承接事項、延後的項目、踩過的坑。
 - 同時在跑的其他線會動哪些共用檔，以及要事先分好的號碼（例如 migration 的時間戳、列舉的值）：各線各取各的，到整併才撞。
 
-每條線都一樣的規則（只跑自己改到的測試、不在畫面上等人、回報要有哪幾節）在 `assets/rules-bmad.md`。前段寫完先接它，再接 `herdr-delegate` 的規則檔，都原樣接上：
+每條線都一樣的規則（不在畫面上等人、回報要有哪幾節）在 `assets/rules-bmad.md`。前段寫完先接它，再照 `herdr-delegate` 接測試的規則檔與它自己的規則檔，都原樣接上：
 
 ```bash
 cat assets/rules-bmad.md >> <交辦檔>
