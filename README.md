@@ -7,6 +7,7 @@
 | `nt` | Notion 任務看板（Projects / Tasks）：認領、開立任務，回報進度與卡住 |
 | `wt` | 為一件工作開獨立的 git worktree 與分支並準備環境，也能列出與移除 |
 | `herdr-delegate` | 用 Herdr 把一件或多件事派給新開的 agent：會改檔的各在獨立的 worktree、在 sidebar 歸在目前 workspace 底下，等它們做完並收回結果 |
+| `bmad-auto` | 在 BMad 專案裡把票樹上可開工的票一次派給其他 agent 無人值守建置：分線、各開 worktree 派出去、等它們做完、收結果並把待決事項彙整成一份 |
 | `ask-pm` | 把要 PM 決定的問題整理成可以直接貼的訊息、一頁提問頁，或一份放進專案讓 PM 自己問 AI 的題目檔；提問頁能開給同一個區網的人看 |
 | `ask-me` | 把等自己決定的事在對話裡一題一題問完：每題先講現況與例子，畫面有差別的先開圖，全部問完再一起處理 |
 | `git-tidy` | 整理還沒送出去的 commit：看目前的狀態自行判斷要不要 rebase、壓平，做完回報；合併與 push 要另外講 |
@@ -14,6 +15,10 @@
 ### `nt` 的前提
 
 `nt` 本身只講怎麼操作 Notion，看板的規則（欄位、狀態、認領與完成的流程）寫在 Notion 工作區裡標題為 `nt README` 的頁面，每個 session 第一次用到看板時讀取。工作區裡沒有這一頁，或同名頁面不只一個，`nt` 會停下來問。
+
+### `bmad-auto` 的前提
+
+要在 [Herdr](https://github.com/herdrdev/herdr) 裡執行，專案要有 BMad 的票樹（`_bmad/method/scripts/tickets.py`）並裝了 `bmad-agent-dev` 與 `bmad-build-auto`，`_bmad/` 與票樹要進版控。挑票、讀結果、回報由 `bmad-agent-dev` 做，派工的機制照 `herdr-delegate`，所以兩支要一起裝。
 
 ### `herdr-delegate` 的前提
 
