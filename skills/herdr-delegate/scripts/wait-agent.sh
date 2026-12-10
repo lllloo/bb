@@ -79,9 +79,9 @@ while :; do
 
   # 回報檔出現後，等對方這一回合結束再回報：它寫完檔可能還在收尾，檔案內容還會變。
   # unknown 是 Herdr 判不出狀態，等不到它變成停下：回報檔在就回報，但用另一種結果，
-  # 呼叫端看過畫面、確認對方停下了才關掉它的分頁或 workspace。
+  # 呼叫端看過畫面、確認對方停下了才關分頁。
   # 問不到 Herdr 時無從判斷對方停了沒，先不回報。
-  # blocked 是畫面上有確認在等使用者，回報後分頁或 workspace 會被關掉，所以不算完成，走下面的 blocked 回報。
+  # blocked 是畫面上有確認在等使用者，回報後分頁會被關掉，所以不算完成，走下面的 blocked 回報。
   if [ -s "$report" ] && [ "$cur" = unknown ]; then
     echo "$target reported-unknown $report"
     exit 15
