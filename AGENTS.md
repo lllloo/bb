@@ -72,7 +72,7 @@ git status --short
 ## 提交與推送
 
 - 語言：文件、註解、提交訊息用繁體中文，技術名詞與識別字保留原文。
-- 提交訊息：只改單一 skill 時以 skill 名開頭，例如 `nt：重算專案狀態時同步維護 Open tasks`；跨 skill 或改 repo 結構時直接寫說明。
+- 提交訊息：只改單一 skill 時以 skill 名開頭，例如 `wt：移除 worktree 時同步清理對應分支`；跨 skill 或改 repo 結構時直接寫說明。
 - commit 與 push 都要使用者明確要求才做。直接在 `main` 上提交，不開分支或 PR。
 - push 後安裝端才看得到更新：
   - plugin：`claude plugin marketplace update bb`，再 `claude plugin update bb@bb`。
