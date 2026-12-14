@@ -6,6 +6,7 @@
 |---|---|
 | `wt` | 為一件工作開獨立的 git worktree 與分支並準備環境，也能列出與移除 |
 | `herdr-delegate` | 用 Herdr 把一件或多件事派給新開的 agent：每件事一個分頁，會改檔的各在獨立的 worktree，等它們做完並收回結果，說要併時再整併驗證、併回基底 |
+| `orca-delegate` | 用 Orca 把一件或多件事派給新開的 worker：派前逐件確認工作與模型，會改檔的各在 Orca 開的 worktree，收回結果，說要併時再整併驗證、併回基底 |
 | `bmad-auto` | 在 BMad 專案裡把票樹上可開工的票派給其他 agent 無人值守建置並持續做：開始前把有彈性的事問一次，分線、各開 worktree 派出去，各線做完就收、審查、分批整併驗證後併回本機基底，空位補上下一張；待決事項彙整成一份 |
 | `ask-pm` | 把要 PM 決定的問題整理成可以直接貼的訊息、一頁提問頁，或一份放進專案讓 PM 自己問 AI 的題目檔；提問頁能開給同一個區網的人看 |
 | `ask-me` | 把等自己決定的事在對話裡一題一題問完：每題先講現況與例子，畫面有差別的先開圖，全部問完再一起處理 |
@@ -19,6 +20,10 @@
 ### `herdr-delegate` 的前提
 
 要在 [Herdr](https://github.com/herdrdev/herdr) 裡執行。操作 Herdr 的語法與安全規則沿用官方的 `herdr` skill，沒安裝時會改讀 `herdr --skill` 印出的內容。開 worktree 時照 `wt`。會跑測試的交辦會接上 `test` 的規則檔，沒裝 `test` 時只帶一句「只跑自己改到的測試」。
+
+### `orca-delegate` 的前提
+
+要在 Orca 裡執行。派工、等待、提問的機制沿用 Orca 的 `orchestration` skill（`orca skills get orchestration` 印出的版本），本 skill 只補確認、選模型、交辦規則、收結果與併回。worktree 由 Orca 開；準備環境與移除前的檢查照 `wt`，所以 `wt` 要一起裝。會跑測試的交辦會接上 `test` 的規則檔。
 
 ## 安裝
 
