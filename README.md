@@ -15,7 +15,7 @@
 
 ### `bmad-auto` 的前提
 
-要在 [Herdr](https://github.com/herdrdev/herdr) 裡執行，專案要有 BMad 的票樹（`_bmad/method/scripts/tickets.py`）並裝了 `bmad-agent-dev` 與 `bmad-build-auto`，`_bmad/` 與票樹要進版控。挑票、讀結果、回報由 `bmad-agent-dev` 做，派工的機制照 `herdr-delegate`，所以兩支要一起裝。
+要在 [Herdr](https://github.com/herdrdev/herdr) 或 Orca 裡執行，專案要有 BMad 的票樹（`_bmad/method/scripts/tickets.py`）並裝了 `bmad-agent-dev` 與 `bmad-build-auto`，`_bmad/` 與票樹要進版控。挑票、讀結果、回報由 `bmad-agent-dev` 做，派工的機制在 Herdr 裡照 `herdr-delegate`、在 Orca 裡照 `orca-delegate`，所以用哪一邊就要一起裝那一支。
 
 ### `herdr-delegate` 的前提
 
