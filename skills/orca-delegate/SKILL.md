@@ -48,9 +48,9 @@ disable-model-invocation: true
 
 需要獨立環境的，worker 一進去就要能開工，所以先開好、準備好再派：
 
-1. `<Orca 執行檔> worktree create --name <名稱> --base-branch <基底> --parent-worktree active --json`，從回應記下路徑。repo 有 Orca 的 setup hook 時它會跑；跑完還缺的才自己補。
+1. `<Orca 執行檔> worktree create --name <名稱> --base-branch <基底> --parent-worktree active --agent <agent> --model <模型> --json`，從回應記下路徑與 `result.launch.outcome.handle`（worker 的終端）。帶 `--agent` 是因為 `worktree create` 一定會開第一個終端，不帶就是一個空 shell，派工時 Orca 又另開一個，第一個就閒著；帶了 agent 就直接跑在這個終端裡。模型在這一步選，派工時的 `--terminal` 不能再帶 `--model`。repo 有 Orca 的 setup hook 時它會跑；跑完還缺的才自己補。
 2. 環境照 `wt` 的「環境」一節準備：讀 `../wt/SKILL.md`，不靠工具載入 skill 的功能，因為 `wt` 關掉了自動啟動，有些工具會擋下。每個 worktree 的資料庫、埠與容器名稱要不同，先一次分配好；連線資訊與埠記下來，寫進交辦內容。讀不到這個檔時，就把要準備的環境列給使用者，問完再做。
-3. 派工時改用 `--worktree path:<路徑>`，不帶建立用的參數。
+3. 派工時改用 `--terminal <第 1 步的 handle>`，不帶 `--agent`、`--worktree`、`--model` 與建立用的參數。
 
 ## 交辦內容
 
