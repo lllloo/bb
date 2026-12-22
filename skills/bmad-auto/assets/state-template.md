@@ -6,11 +6,11 @@
 
 ## 現況
 
-- 壓縮後、接手時先重讀：這一段，與 <bmad-auto 的 SKILL.md 絕對路徑>。整併前重讀 <派工 skill 的 references/integrate.md 絕對路徑>：壓縮後摘要裡留不住它們的規則。skill 更新後路徑會變，跟著改
+- 壓縮後、接手時先重讀：這一段，與 <bmad-auto 的 SKILL.md 絕對路徑>。這份檔每一節怎麼寫、每批怎麼清照 <bmad-auto 的 references/state.md 絕對路徑>，壓縮後第一次改之前、每批清理前重讀。整併前重讀 <派工 skill 的 references/integrate.md 絕對路徑>：壓縮後摘要裡留不住它們的規則。skill 更新後路徑會變，跟著改
 - 派工 skill：
 - 交辦的共用檔：<路徑>
 - 基底分支：<分支>，已併到 <commit>
-- 全量沒跑過：從 <commit> 起（快速測試模式才有這一行）
+- 全量沒跑過：從 <commit> 起（快速測試模式才有這一行；規則在 bmad-auto 的 `references/fast-test.md`）
 - 下一個可分的號碼：
 
 ### 開始前的答案
