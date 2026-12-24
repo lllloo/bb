@@ -1,6 +1,6 @@
 ---
 name: orca-delegate
-description: 用 Orca 把一件或多件事派給新開的 worker agent：派之前逐件確認工作與模型，會改檔的各自在 Orca 開的 worktree 裡做，收回結果，使用者說要併時再整併驗證、併回基底。只在使用者輸入 /orca-delegate，或明講要用 Orca 照自己的規則委派、派工時使用；任務只是適合平行或背景處理、使用者沒提到 Orca 時不要用。需要在 Orca 內執行，並裝有 Orca 的 orchestration skill。
+description: 用 Orca 把一件或多件事派給新開的 worker agent：派之前逐件確認工作與模型，會改檔的各自在 Orca 開的 worktree 裡做，收回結果，使用者說要併時再整併驗證、併回基底。只在使用者輸入 /orca-delegate，或明講要用 Orca 照自己的規則委派、派工時使用；任務只是適合平行或背景處理、使用者沒提到 Orca 時不要用。需要在 Orca 內執行，能執行 Orca 的 CLI。
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 - 逐件選模型。指引的預設是使用者點名了才加 `--model`。
 - worker 可以在自己的分支上 commit：成果靠 commit 收回。
-- 會改檔的事，worktree 一律由 Orca 開，不照 `wt` 開：指引要求 checkout 交給 Orca 建立，Orca 移除時才會一併停掉裡面的 session。
+- 會改檔的事各開一個 worktree，不必使用者逐件要求。指引的預設是使用者要求、或共用目錄會衝突時才開新的。開的方式照指引：交給 `worker-start` 建，不自己先開，也不照 `wt` 開，Orca 移除時才會一併停掉裡面的 session。
 
 ## 派工前先確認
 
@@ -44,13 +44,12 @@ disable-model-invocation: true
 
 ## 開 worktree
 
-不需要獨立環境的，在 `worker-start` 時一起開：`--worktree new-child --name <名稱> --base-branch <基底>`。
+worktree 都在 `worker-start` 時一起開：`--worktree new-child --name <名稱> --base-branch <基底>`。
 
-需要獨立環境的，worker 一進去就要能開工，所以先開好、準備好再派：
+需要獨立環境的，worktree 派出去才存在，主 agent 來不及先進去準備，所以分成兩半：
 
-1. `<Orca 執行檔> worktree create --name <名稱> --base-branch <基底> --parent-worktree active --agent <agent> --model <模型> --json`，從回應記下路徑與 `result.launch.outcome.handle`（worker 的終端）。帶 `--agent` 是因為 `worktree create` 一定會開第一個終端，不帶就是一個空 shell，派工時 Orca 又另開一個，第一個就閒著；帶了 agent 就直接跑在這個終端裡。模型在這一步選，派工時的 `--terminal` 不能再帶 `--model`。repo 有 Orca 的 setup hook 時它會跑；跑完還缺的才自己補。
-2. 環境照 `wt` 的「環境」一節準備：讀 `../wt/SKILL.md`，不靠工具載入 skill 的功能，因為 `wt` 關掉了自動啟動，有些工具會擋下。每個 worktree 的資料庫、埠與容器名稱要不同，先一次分配好；連線資訊與埠記下來，寫進交辦內容。讀不到這個檔時，就把要準備的環境列給使用者，問完再做。
-3. 派工時改用 `--terminal <第 1 步的 handle>`，不帶 `--agent`、`--worktree`、`--model` 與建立用的參數。
+- 派之前，主 agent 一次分配好每件事的資料庫名稱、埠與容器名稱，彼此不同，也不和主 checkout 的相同：讓各 worker 自己挑，會挑到同一個。
+- 環境由 worker 進去後自己起，照分配給它的值。怎麼起由主 agent 寫進交辦內容，依據是 `wt` 的「環境」一節：讀 `../wt/SKILL.md`，不靠工具載入 skill 的功能，因為 `wt` 關掉了自動啟動，有些工具會擋下。讀不到這個檔時，就把要準備的環境列給使用者，問完再寫。repo 有 Orca 的 setup hook 時它會跑，交辦只寫跑完還缺的。
 
 ## 交辦內容
 
@@ -59,13 +58,9 @@ worker 看不到這段對話，交辦內容要能單獨讀懂。每件事寫成�
 前段每件事自己寫：
 
 - 任務、完成條件，以及已經查明或使用者已經決定的事。
-- 有獨立環境時，它的資料庫、埠與啟動方式。
+- 要獨立環境時：分配給它的資料庫名稱、埠與容器名稱，以及怎麼起。寫明先起好再開工，起不來就停下回報，不改用共用的資料庫：它一改用，改結構或清資料就會落在別人也在用的那一個。
 
 這件事會跑測試時，前段寫完先接 `../test/assets/rules.md`。讀不到這個檔（沒裝 `test`）就在前段寫一句「只跑自己改到的測試，全套留給合起來時跑」。
-
-```bash
-cat ../test/assets/rules.md >> <交辦檔>
-```
 
 後段是本 skill 目錄下的規則檔：在 worktree 做的接 `assets/rules-worktree.md`，用 `current` 的接 `assets/rules-shared.md`。規則檔原樣接上，不改寫也不摘要。commit 寫明是使用者授權的，是因為專案規則常要求使用者同意才能 commit，不寫明 worker 會停下來問。這件事要不同的做法時（例如使用者同意 push），寫在前段：規則檔開頭寫了以前段為準。
 
@@ -89,7 +84,7 @@ cat ../test/assets/rules.md >> <交辦檔>
 
 worktree 留著，裡面是還沒合回的工作。使用者說要收才移除，順序是：
 
-1. 照 `../wt/SKILL.md`「移除」的第 1 到 3 步：確認沒有未合回或未提交的工作，收掉環境，清掉容器建立的檔案。比對的整合分支就是這件事的基底。「被忽略的檔有沒有要留」那一步自己處理，不必問：用 `git -C <路徑> status --short --ignored` 列出來，都是派工時準備的環境檔或可以重建的產物才移除；有認不出來的，或回報提到要留的，就留著 worktree，告訴使用者。
+1. 照 `../wt/SKILL.md`「移除」的第 1 到 3 步：確認沒有未合回或未提交的工作，收掉環境，清掉容器建立的檔案。比對的整合分支就是這件事的基底。「被忽略的檔有沒有要留」那一步自己處理，不必問：用 `git -C <路徑> status --short --ignored` 列出來，都是為這件事準備的環境檔或可以重建的產物才移除；有認不出來的，或回報提到要留的，就留著 worktree，告訴使用者。
 2. 第 4、5 步改成 `<Orca 執行檔> worktree rm --worktree path:<路徑> --delete-branch`。Orca 會先停掉裡面的 session；分支只在證明已併回基底時才刪，用 squash 或 rebase 併回的會留下，回應的 `branchDeleteOutcome` 會寫明是不是這樣，有留下的就告訴使用者。
 
 使用者看過清單、明講要丟掉之前，不加 `--force`：它會丟掉未提交的檔案，也不確認 session 已經停下。讀不到 `../wt/SKILL.md` 時不移除，告訴使用者缺 `wt`、worktree 還留著。

@@ -1,9 +1,11 @@
 # 線停下卻沒交件、還在跑卻沒有產出，或送來提問、權限提示
 
-先分清楚是不是真的卡住。真的卡住的照 `SKILL.md` 的「整趟都要守」：留在原地，不代答、不重派。
+先分清楚是不是真的卡住。真的卡住的照 `SKILL.md` 的「整趟都要守」：留在原地，不重派。
+
+提問兩邊一樣：答案能從交辦內容或使用者已經做的決定（含狀態檔裡答過的）推出時自己回，怎麼回照派工 skill；推不出的不回、不猜，留在原地。
 
 - Herdr：畫面在等確認、停下卻沒交回報、agent 不見了，先照 `herdr-delegate` 讀畫面；在等背景工作的繼續等。
-- Orca：沒送 `worker_done` 就停下的（帶 `stopReason` 的 `escalation`），先用 `worker-show`、`worker-read` 看現況，還在跑或在等背景工作的繼續等，其餘不照指引 retry。權限提示（帶 approval id 的 `escalation`）不核准、也不 `deny`。`question` 只在答案是狀態檔裡使用者已經答過的才回，其餘不回。留在原地的線不 `worker-release`。
+- Orca：沒送 `worker_done` 就停下的（帶 `stopReason` 的 `escalation`），先用 `worker-show`、`worker-read` 看現況，還在跑或在等背景工作的繼續等，其餘不照指引 retry。權限提示（帶 approval id 的 `escalation`）不核准、也不 `deny`。留在原地的線不 `worker-release`。
 
 ## 還在跑卻沒有產出
 
@@ -11,10 +13,10 @@
 
 ```bash
 git -C <路徑> log -1 --format='最後一次 commit：%cr'
-(cd <路徑> && git ls-files -mo --exclude-standard -z | xargs -0 -r stat -c '%y %n' 2>/dev/null | sort | tail -1)
+(cd <路徑> && git ls-files -mo --exclude-standard -z | xargs -0 -r stat -c '%y %n' | sort | tail -1)
 ```
 
-第二行印出還沒提交的檔裡最近更動的那一個與時間；被 git 忽略的（套件、建置輸出）不算，不然裝套件、跑建置都會被當成有產出。沒有輸出就是沒有未提交的更動。
+第二行印出還沒提交的檔裡最近更動的那一個與時間；被 git 忽略的（套件、建置輸出）不算，不然裝套件、跑建置都會被當成有產出。沒有輸出就是沒有未提交的更動。指令報錯時不當成沒有更動：`stat -c` 是 GNU 的寫法，別的平台改用當下能用的方式看檔案的更動時間。
 
 - 半小時（預設）內有 commit 或檔案更動：繼續等。
 - 都沒有：看它的背景工作輸出有沒有在增加，有就繼續等。跑長的測試或建置時不會動檔，只看檔案會誤判。

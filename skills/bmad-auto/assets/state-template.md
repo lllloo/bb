@@ -10,7 +10,6 @@
 - 派工 skill：
 - 交辦的共用檔：<路徑>
 - 基底分支：<分支>，已併到 <commit>
-- 全量沒跑過：從 <commit> 起（快速測試模式才有這一行；規則在 bmad-auto 的 `references/fast-test.md`）
 - 下一個可分的號碼：
 
 ### 開始前的答案

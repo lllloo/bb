@@ -3,8 +3,9 @@
 #
 # 用法：wait-agent.sh <agent 名稱或 pane ID> <回報檔路徑>
 #
-# 以回報檔出現當作完成，不看 agent 的狀態：agent 等背景工作時狀態也是 idle，
-# 從狀態分不出「做完了」和「還在等」。
+# 以回報檔出現當作完成，不只看 agent 的狀態：agent 等背景工作時狀態也是 idle，
+# 從狀態分不出「做完了」和「還在等」。回報檔出現後，仍等狀態不是 working、
+# blocked、unreachable 才回報。
 #
 # 環境變數（單位：秒）：
 #   WAIT_IDLE_GRACE=180     停下或判不出狀態多久還沒有回報檔才回報

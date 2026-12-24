@@ -82,15 +82,7 @@ disable-model-invocation: true
 
 這件事會跑測試時，前段寫完先接 `../test/assets/rules.md`：各線照自己的判斷跑，會各跑全套、平行數各自開滿，把機器壓滿。讀不到這個檔（沒裝 `test`）就在前段寫一句「只跑自己改到的測試，全套留給合起來時跑」。
 
-```bash
-cat ../test/assets/rules.md >> <交辦檔>
-```
-
-後段是本 skill 目錄下的規則檔，寫的是界線、回報與提問的方式，前段不必重寫。在 worktree 的接 `assets/rules-worktree.md`，共用目錄的接 `assets/rules-shared.md`：
-
-```bash
-cat assets/rules-worktree.md >> <交辦檔>
-```
+後段是本 skill 目錄下的規則檔，寫的是界線、回報與提問的方式，前段不必重寫。在 worktree 的接 `assets/rules-worktree.md`，共用目錄的接 `assets/rules-shared.md`。
 
 規則檔原樣接上，不改寫也不摘要：等待與收結果依賴裡面的措辭，例如回報檔太早出現會被當成做完；commit 寫明是使用者授權的，是因為使用者啟動本 skill 就是同意這一點，成果也靠 commit 收回，而專案規則常要求使用者同意才能 commit，不寫明對方會停下來問。這件事要不同的做法時（例如使用者同意對方 push），寫在前段，規則檔開頭有寫以前段為準。
 
