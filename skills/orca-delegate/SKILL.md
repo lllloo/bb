@@ -80,6 +80,7 @@ cat ../test/assets/rules.md >> <交辦檔>
 ## 收結果
 
 - 結果以 `worker_done` 的內容為準。在 worktree 做的，再用 `git -C <路徑> log <基底>..HEAD --oneline` 與 `git -C <路徑> status --short`，看它實際提交了什麼、還有什麼沒提交。worktree 路徑從 `worker-show` 或 `<Orca 執行檔> worktree list` 取得。
+- 不照回報下結論：`worker_done` 回 `succeeded` 只代表它做完了，結果不好也算 `succeeded`，不代表做對，也不代表它守了規則。逐條拿交辦的完成條件對 `worker_done` 的內容與 `git -C <路徑> diff --stat <基底>..HEAD`，對不上或改到交辦範圍外的列進表。派工前記下主 checkout 的 `git status --short`，收回時比對，多出來的改動是有人越界，列給使用者。回報說測試過了而自己沒重跑的，表上寫「對方回報」。
 - 全部回來後給使用者一張表：名稱、結果、分支與提交數、沒做完或需要決定的事。
 - 合回整合分支，使用者說要併才做。動手前讀 `references/integrate.md`：驗證全綠才併回，在哪裡驗、怎麼併照狀況選，專案對哪一步有講的那一步照專案的。
 - 在新 worktree 開的 worker，Orca 預設會保持開啟。讀完 `worker_done` 就 `worker-release`，不必問使用者，因為結果已經收回了。沒有 `worker_done` 就停下的不要放掉，使用者要過去回答或檢查。

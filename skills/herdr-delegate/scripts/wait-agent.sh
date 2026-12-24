@@ -32,7 +32,7 @@ max="${WAIT_MAX:-14400}"
 poll="${WAIT_POLL:-5}"
 
 # 只用 grep／sed 取狀態，不依賴 jq 或 python。
-# 印出 agent 的狀態；Herdr 明確回 agent_not_found 印 gone；
+# 印出 agent 的狀態；Herdr 明確回 agent_not_found、pane_not_found、agent_not_running 印 gone；
 # 其餘失敗（連不上 server、回應看不懂）什麼都不印，由呼叫端當成暫時問不到。
 # herdr 卡住不回時迴圈走不到下面的逾時檢查，所以有 timeout 指令就限制單次呼叫；
 # 被砍掉時沒有輸出，一樣當成暫時問不到。
@@ -51,7 +51,7 @@ status() {
     | sed -E 's/.*"([a-z]+)"$/\1/')
   if [ -n "$st" ]; then
     printf '%s\n' "$st"
-  elif printf '%s\n' "$out" | grep -q '"agent_not_found"'; then
+  elif printf '%s\n' "$out" | grep -qE '"(agent_not_found|pane_not_found|agent_not_running)"'; then
     echo gone
   fi
 }
