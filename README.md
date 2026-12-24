@@ -13,12 +13,17 @@
 | `ask-me` | 把等自己決定的事在對話裡一題一題問完：每題先講現況與例子，畫面有差別的先開圖，全部問完再一起處理 |
 | `reflect` | 回頭看實際跑過的紀錄，找出既有的 skill 哪裡該改，每條附次數與原文，一次談一項，同意才改 |
 | `automate` | 翻自己最近打的訊息，找出反覆手動在做、卻沒有 skill 在管的事，分清楚該新增 skill 還是放全域指示，每條附次數與原文，一次談一支，同意才寫檔 |
+| `correct` | 找出 agent 在專案裡反覆犯的錯，改成讓它做不到；做法沿用 pstack 的 correct，只補先列清單、一次談一項、同意才改 |
 | `git-tidy` | 整理還沒送出去的 commit：看目前的狀態自行判斷要不要 rebase、壓平，做完回報；合併與 push 要另外講 |
 | `test` | 專案的測試怎麼跑：這個階段該跑哪些、平行數開多少、回報寫什麼；也能評估測試怎麼跑比較省時間，同意後寫進專案文件 |
 
 ### `bmad-auto` 的前提
 
 要在 [Herdr](https://github.com/herdrdev/herdr) 或 Orca 裡執行，專案要有 BMad 的票樹（`_bmad/method/scripts/tickets.py`）並裝了 `bmad-agent-dev` 與 `bmad-build-auto`，`_bmad/` 與票樹要進版控。挑票、讀結果、回報由 `bmad-agent-dev` 做，派工的機制在 Herdr 裡照 `herdr-delegate`、在 Orca 裡照 `orca-delegate`，所以用哪一邊就要一起裝那一支。
+
+### `correct` 的前提
+
+要裝有 [pstack](https://github.com/cursor/plugins/tree/main/pstack)：找錯、選做法、證明擋得住都照它的 `correct`，本 skill 只寫與它不同的地方。沒裝時會說明並停下。
 
 ### `herdr-delegate` 的前提
 
