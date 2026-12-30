@@ -7,7 +7,7 @@
 | `wt` | 為一件工作開獨立的 git worktree 與分支並準備環境，也能列出與移除 |
 | `herdr-delegate` | 用 Herdr 把一件或多件事派給新開的 agent：每件事一個分頁，會改檔的各在獨立的 worktree，等它們做完並收回結果，說要併時再整併驗證、併回基底 |
 | `orca-delegate` | 用 Orca 把一件或多件事派給新開的 worker：派前逐件確認工作與模型，會改檔的各在 Orca 開的 worktree，收回結果，說要併時再整併驗證、併回基底 |
-| `bmad-auto` | 在 BMad 專案裡把票樹上可開工的票派給其他 agent 無人值守建置並持續做：開始前把有彈性的事問一次，分線、各開 worktree 派出去，各線做完就收、審查、分批整併驗證後併回本機基底，空位補上下一張；待決事項彙整成一份 |
+| `bmad-auto` | 在 BMad 專案裡把票樹上可開工的票交給原廠的 `bmad-agent-dev` 無人值守編排：開始前把有彈性的事問一次，之後挑票、平行派工、併回、驗證與審查都照原廠，只補沒有人在場時原廠沒講的事 |
 | `ask-pm` | 把要 PM 決定的問題整理成可以直接貼的訊息、一頁提問頁，或一份放進專案讓 PM 自己問 AI 的題目檔；提問頁能開給同一個區網的人看 |
 | `talk` | 另開一個 session 讓自己進去談一件事，主 agent 繼續做原本的事；談完對方把決定整理成一份送回來，session 說收才收 |
 | `ask-me` | 把等自己決定的事在對話裡一題一題問完：每題先講現況與例子，畫面有差別的先開圖，全部問完再一起處理 |
@@ -19,7 +19,7 @@
 
 ### `bmad-auto` 的前提
 
-要在 [Herdr](https://github.com/herdrdev/herdr) 或 Orca 裡執行，專案要有 BMad 的票樹（`_bmad/method/scripts/tickets.py`）並裝了 `bmad-agent-dev` 與 `bmad-build-auto`，`_bmad/` 與票樹要進版控。挑票、讀結果、回報由 `bmad-agent-dev` 做，派工的機制在 Herdr 裡照 `herdr-delegate`、在 Orca 裡照 `orca-delegate`，所以用哪一邊就要一起裝那一支。
+專案要有 BMad 的票樹（`_bmad/method/scripts/tickets.py`）且票樹進了版控，裝的 `bmad-agent-dev` 要會編排（BMad 7.3 起）。挑票、派工、併回、驗證、審查與回報都由 `bmad-agent-dev` 做。
 
 ### `correct` 的前提
 
