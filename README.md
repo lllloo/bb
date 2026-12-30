@@ -4,7 +4,6 @@
 
 | skill | 說明 |
 |---|---|
-| `wt` | 為一件工作開獨立的 git worktree 與分支並準備環境，也能列出與移除 |
 | `herdr-delegate` | 用 Herdr 把一件或多件事派給新開的 agent：只讀檔的開在新分頁，會改檔的各在 Herdr 開的 worktree，等它們做完並收回結果，說要併時再整併驗證、併回基底 |
 | `orca-delegate` | 用 Orca 把一件或多件事派給新開的 worker：派前逐件確認工作與模型，會改檔的各在 Orca 開的 worktree，收回結果，說要併時再整併驗證、併回基底 |
 | `bmad-auto` | 在 BMad 專案裡把票樹上可開工的票交給原廠的 `bmad-agent-dev` 無人值守編排：開始前把有彈性的事問一次，之後挑票、平行派工、併回、驗證與審查都照原廠，只補沒有人在場時原廠沒講的事 |
@@ -45,7 +44,7 @@
 /plugin install bb --marketplace lllloo/bb
 ```
 
-裝完的指令帶前綴 `bb:`，例如 `/bb:wt`。skill 都不會自動啟動，要打指令才會執行。
+裝完的指令帶前綴 `bb:`，例如 `/bb:talk`。skill 都不會自動啟動，要打指令才會執行。
 
 更新：
 
@@ -64,4 +63,4 @@ npx skills add lllloo/bb -g --skill <name>
 
 實體落在 `~/.agents/skills/<name>/`，各工具的探索點 symlink 由 `npx skills` 自建。更新走 `npx skills update -g`。
 
-同一台機器的 Claude Code 兩種方式擇一，都裝會同時出現 `/wt` 與 `/bb:wt`。
+同一台機器的 Claude Code 兩種方式擇一，都裝會同時出現 `/talk` 與 `/bb:talk`。
