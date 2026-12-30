@@ -31,7 +31,7 @@
 
 ### `orca-delegate` 的前提
 
-要在 Orca 裡執行。派工、等待、提問的機制沿用 Orca 的 `orchestration` skill（`orca skills get orchestration` 印出的版本），本 skill 只補確認、選模型、交辦規則、收結果與併回。worktree 由 Orca 開；準備環境與移除前的檢查照 `wt`，所以 `wt` 要一起裝。會跑測試的交辦會接上 `test` 的規則檔。
+要在 Orca 裡執行。派工、等待、提問的機制沿用 Orca 的 `orchestration` skill（`orca skills get orchestration` 印出的版本），本 skill 只補確認、選模型、交辦規則、收結果與併回。worktree 的開與移除都交給 Orca，環境怎麼起、怎麼收照專案的文件。會跑測試的交辦會接上 `test` 的規則檔。
 
 ## 參考
 
