@@ -42,7 +42,7 @@ disable-model-invocation: true
 
 | 項 | 怎麼定 |
 |---|---|
-| 名稱 | 每件事一個短名，分頁或 workspace 的標籤、agent 名稱、分支都用它。照 Herdr 對 agent 名稱的限制取，不與現有的 agent 重名：不合的要到啟動 agent 才失敗，那時 worktree 已經建好 |
+| 名稱 | 每件事一個短名，分頁或 workspace 的標籤、agent 名稱、分支都用它。開 worktree 之前先確認它當得了 agent 名稱：不合的要到啟動 agent 才失敗，那時 worktree 已經建好 |
 | 工作 | 一句話。兩件事會改到同一批檔案時，合成一件或排先後 |
 | 目錄 | 只讀檔、只回報的共用目前目錄，會改檔的各開一個 worktree |
 | 基底 | 開 worktree 才有。預設是主 checkout 目前的分支，使用者指定才換 |
@@ -54,7 +54,7 @@ disable-model-invocation: true
 
 ## 開 worktree
 
-請 Herdr 開，每件會改檔的事一個。Herdr 會替它開一個新的 workspace，agent 就啟動在那裡面。
+每件會改檔的事一個，agent 就啟動在 Herdr 替它開的 workspace 裡。
 
 - 來源指定成自己所在的 workspace。用路徑指定來源時，那個 repo 還沒有 workspace 的話 Herdr 會另外開一個，使用者的側欄會多出一個沒人要的。
 - 分支與基底一律明講。不給分支，Herdr 會取一個隨機的名字，分支預設用這件事的名稱，專案有命名規則照專案的；不給基底，它用來源 checkout 當下的 HEAD，那不一定還是使用者同意的那一條。
@@ -69,8 +69,7 @@ worktree 裡只有進版控的檔案，`.env`、相依套件、資料庫都不�
 ## 開 agent
 
 - 先在 repo 外建一個暫存目錄，整批共用，交辦檔與回報檔（`<名稱>.md`）都放裡面：放在 repo 裡會出現在 `git status`。
-- 只讀檔的事，在自己所在的 workspace 開一個新分頁，目錄是目前目錄。會改檔的事用上一節開出來的 workspace。
-- 在開出來的 pane 啟動 agent，帶上定好的種類與模型，再送出交辦內容。交辦內容先寫成檔，送的時候從檔案讀進去，不必處理 shell 的引號。
+- 交辦內容先寫成檔，送的時候從檔案讀進去，不必處理 shell 的引號。
 
 全部送出後，每個 agent 各跑一支等待腳本（見「等待」），回來一個處理一個。
 
